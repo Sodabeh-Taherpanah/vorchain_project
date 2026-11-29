@@ -113,10 +113,10 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: `apps/web/e2e/a11y.spec.ts` (37 tests, chromium, all pass): axe with WCAG 2.2 AA tags, any impact, on 12 pages x light/dark, demo results/drawer in de+en x light/dark, 360 px reflow; keyboard (skip link, focus visible, Esc returns focus) and reduced motion. No violations found, none to list. `pnpm lint` and `pnpm typecheck` green.
 
 ## V-16 Supply chain and security automation
-- Status: in review
+- Status: done (merged #82, WebKit fix #84)
 - Depends on: V-01
 - Acceptance: Renovate or Dependabot, gitleaks and SBOM in CI; CSP set; test proves no file contents leave the browser while AI is off
-- Evidence: Dependabot (npm + actions), CodeQL and gitleaks (full history) were already in CI; added the `SBOM (CycloneDX)` job (anchore/sbom-action, artifact `sbom.cdx.json`). CSP and hardening headers: `apps/web/src/lib/security-headers.ts` (`security-headers.test.ts`, 5 tests) and `apps/web/e2e/csp.spec.ts` (7 tests, Chromium: strict headers on 4 pages, `connect-src` open only on /demo, zero CSP violations on landing and demo with the sample loaded). AI-off privacy: `e2e/demo.spec.ts` "privacy" and `e2e/demo-ai.spec.ts` (already green). Deviation: `connect-src https:` on /demo (host typed by the visitor); ADR-0018 updated. Note: `next build` exits 1 on main too in this sandbox (Next reports an advisory for 16.4.4); not caused by this task.
+- Evidence: Dependabot (npm + actions), CodeQL and gitleaks (full history) were already in CI; added the `SBOM (CycloneDX)` job (anchore/sbom-action, artifact `sbom.cdx.json`). CSP and hardening headers: `apps/web/src/lib/security-headers.ts` (`security-headers.test.ts`, 5 tests) and `apps/web/e2e/csp.spec.ts` (7 tests, Chromium: strict headers on 4 pages, `connect-src` open only on /demo, zero CSP violations on landing and demo with the sample loaded). AI-off privacy: `e2e/demo.spec.ts` "privacy" and `e2e/demo-ai.spec.ts` (already green). Deviation: `connect-src https:` on /demo (host typed by the visitor); ADR-0018 updated. Note: `next build` exits 1 on main too in this sandbox (Next reports an advisory for 16.4.4); not caused by this task. CI run 46263822520 found WebKit failing on `upgrade-insecure-requests` (it upgrades http://localhost); removed in #84, WebKit/Firefox/Chromium csp + demo specs green.
 
 ## V-17 Architecture fitness tests and business-alignment doc
 - Status: todo
