@@ -107,10 +107,10 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: property tests already in analyse/projection/rounding/ranking/compare/receipts/supplier-stats/dates tests (fast-check, fixed seed, ADR-0008). `pnpm --filter @vorchain/engine mutation` (stryker.config.json): score 96.62 % (390 killed, 182 timeout, 16 survived, 4 no coverage); survivors explained in docs/mutation-testing.md
 
 ## V-15 Accessibility and e2e checks
-- Status: todo
+- Status: in review
 - Depends on: V-01
 - Acceptance: axe checks inside Playwright; WCAG 2.2 AA issues on the demo fixed or listed
-- Evidence:
+- Evidence: `apps/web/e2e/a11y.spec.ts` (37 tests, chromium, all pass): axe with WCAG 2.2 AA tags, any impact, on 12 pages x light/dark, demo results/drawer in de+en x light/dark, 360 px reflow; keyboard (skip link, focus visible, Esc returns focus) and reduced motion. No violations found, none to list. `pnpm lint` and `pnpm typecheck` green.
 
 ## V-16 Supply chain and security automation
 - Status: todo
