@@ -101,10 +101,10 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: analysis-service.test.ts (progress carries only `bytesRead` and `totalBytes`; throttled to one update per interval; cancel stops the read at the next chunk, frees the input, load resolves not ready; cancel with nothing loading keeps data; load works after cancel); use-analysis.test.ts (progress in state, timeout clock restarts on each report, cancel ignores the late result and keeps the worker); demo-data-source.test.tsx (progressbar value and cancel button); exception-table.test.tsx (paged above 250: only shown rows in the DOM, pages of 100, remainder, collapse, print caption; unchanged up to 250). e2e/demo-large.spec.ts (Chromium): 200k rows in CI, 1M rows locally: progressbar shown, status complete, table paged, longest main-thread task 51 ms (200k) and 343 ms (1M), no request carries content; cancel then reload works. parsers: `loadSources` onProgress (4 tests). Full e2e in all three browsers green. docs/performance.md. QA review done (pass with notes): demo-large.spec.ts now serial; full e2e 3 runs: 131/131, 131/131, 130/131 (unrelated demo-data-source test failed under load, passes alone). Open notes: XLSX read whole with one progress report; loadSample not cancellable
 
 ## V-14 Property-based and mutation tests for the engine
-- Status: todo
+- Status: done
 - Depends on: V-01
 - Acceptance: fast-check invariants pass; Stryker score reported with notes on survivors
-- Evidence:
+- Evidence: property tests already in analyse/projection/rounding/ranking/compare/receipts/supplier-stats/dates tests (fast-check, fixed seed, ADR-0008). `pnpm --filter @vorchain/engine mutation` (stryker.config.json): score 96.62 % (390 killed, 182 timeout, 16 survived, 4 no coverage); survivors explained in docs/mutation-testing.md
 
 ## V-15 Accessibility and e2e checks
 - Status: todo

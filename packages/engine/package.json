@@ -13,9 +13,12 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.pure.json && tsc --noEmit -p test",
     "test": "vitest run --project unit",
     "coverage": "vitest run --project unit --coverage",
-    "bench": "vitest run --project bench --reporter=verbose"
+    "bench": "vitest run --project bench --reporter=verbose",
+    "mutation": "stryker run"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
     "@types/node": "^24.19.2",
     "@vitest/coverage-v8": "^5.1.0",
     "@vorchain/config": "workspace:*",
