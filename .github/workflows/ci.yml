@@ -238,6 +238,24 @@ jobs:
           # Personal-account repo: no GITLEAKS_LICENSE needed. No PR comments (read-only token).
           GITLEAKS_ENABLE_COMMENTS: 'false'
 
+  sbom:
+    # V-16: a CycloneDX bill of materials of the lockfile, kept 90 days as a build artifact.
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom.cdx.json
+          artifact-name: sbom.cdx.json
+          upload-release-assets: false
+          dependency-snapshot: false
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest

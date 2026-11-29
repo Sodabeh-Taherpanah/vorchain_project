@@ -26,6 +26,7 @@ production deploys to Hetzner + Coolify, preview deployments and the GHCR image 
 | Performance budgets (bundle, benchmarks) | gate-script unit tests, `pnpm budget:bundle` (first-load JS of `/`), `pnpm bench:gate` (10k/100k/1M rows vs `perf/bench-baseline.json`); how to update baselines: `docs/performance.md` | yes |
 | Lighthouse CI | `pnpm lhci` on `/de` and `/en` (budgets in `lighthouserc.json`); reports uploaded as `lighthouse-reports` | yes |
 | Secret scan (gitleaks) | full history scan | yes |
+| SBOM (CycloneDX) | `anchore/sbom-action` writes `sbom.cdx.json` from the lockfile; kept as artifact `sbom.cdx.json` | no (artifact only) |
 | Dependency audit | `pnpm audit --prod --audit-level=high` | **no** (see below) |
 
 Common setup lives in `.github/actions/setup` (pnpm from `packageManager`, Node from `.nvmrc`,
@@ -94,3 +95,14 @@ no force pushes or deletions, and these required checks:
 - If the Playwright CDN is not reachable from your network (it answered HTTP 403 "not available in
   your location" on the owner's machine in Sep 2026), point Playwright at another mirror with
   `PLAYWRIGHT_DOWNLOAD_HOST`, or run e2e only in CI.
+
+## Security headers and CSP (V-16)
+`apps/web/src/lib/security-headers.ts` is the one place for the headers; `next.config.ts` applies
+them in production builds only (`next dev` needs eval). `/demo` alone may connect to loopback or
+`https:` hosts, because the optional AI explanation calls a model host the visitor types in
+(ADR-0018). Every other page may connect to its own origin only. Scripts and styles keep
+`'unsafe-inline'`: pages are static, so there is no nonce, and Next writes inline bootstrap code.
+Tests: `security-headers.test.ts` (policy text) and `e2e/csp.spec.ts` (real headers from
+`next start`, zero violations on the landing page and the demo with the sample loaded).
+No file content leaves the browser while AI is off: `e2e/demo.spec.ts` "privacy" (every request
+recorded, none carries the marker; AI is off by default) and `e2e/demo-ai.spec.ts` (no model request before consent and a click).

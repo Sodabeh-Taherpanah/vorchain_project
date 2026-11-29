@@ -34,8 +34,9 @@ person is the approver and drafts are not sent anywhere).
   only the facts keys after it; `/` does not grow.
 - Negative: a real provider may block the browser (CORS: Ollama needs `OLLAMA_ORIGINS`, the
   Anthropic adapter needs a browser-access header and is not offered in the UI); stubbed e2e
-  cannot catch that. There is no CSP yet (P1-27): when `connect-src` is added it must allow the
-  chosen hosts on `/demo` only, never `https:`.
+  cannot catch that. The CSP (V-16) allows `connect-src` loopback and `https:` on `/demo` only. A
+  typed-in provider host is unknown at build time, so a host allow-list is not possible; the gateway
+  checks still apply.
 - Follow-up: the Datenschutz page is still a stub (P1-24) and must describe this path.
 
 ## References
