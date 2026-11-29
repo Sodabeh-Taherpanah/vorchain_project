@@ -32,7 +32,10 @@ function serialize(directives: Readonly<Record<string, readonly string[]>>): str
 }
 
 /** CSP for every page except the demo: the page can only talk to its own origin. */
-export const CSP_DEFAULT = serialize({ ...BASE, 'upgrade-insecure-requests': [] });
+// No `upgrade-insecure-requests`: WebKit applies it to `http://localhost` too, so the page's own
+// chunks and Web Worker were fetched over https and failed (CI run 46263822520). Hosting serves
+// https and HSTS is set by the proxy (ADR-0006), so the directive added nothing.
+export const CSP_DEFAULT = serialize(BASE);
 
 /**
  * CSP for `/demo`. The optional AI explanation (ADR-0018) may call a loopback model or an
@@ -43,7 +46,6 @@ export const CSP_DEFAULT = serialize({ ...BASE, 'upgrade-insecure-requests': [] 
 export const CSP_DEMO = serialize({
   ...BASE,
   'connect-src': ["'self'", ...LOOPBACK, 'https:'],
-  'upgrade-insecure-requests': [],
 });
 
 const COMMON: readonly { key: string; value: string }[] = [

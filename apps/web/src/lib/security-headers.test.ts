@@ -30,6 +30,13 @@ describe('content security policy', () => {
     expect(directive(csp, 'default-src')).toBe("'self'");
   });
 
+  it.each([CSP_DEFAULT, CSP_DEMO])(
+    'does not upgrade requests (breaks http://localhost in WebKit)',
+    (csp) => {
+      expect(csp).not.toContain('upgrade-insecure-requests');
+    },
+  );
+
   it('puts the demo rule after the catch-all so it wins', () => {
     const rules = securityHeaders();
     expect(rules.map((rule) => rule.source)).toEqual(['/:path*', '/:locale(de|en)/demo']);
