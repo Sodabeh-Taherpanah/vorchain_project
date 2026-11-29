@@ -48,3 +48,7 @@ next-env.d.ts
 # Local benchmark output (perf/bench-baseline.json is the committed baseline).
 perf/bench-current.json
 .lighthouseci/
+
+reports/
+.stryker-tmp/
+stryker-setup-*.js
