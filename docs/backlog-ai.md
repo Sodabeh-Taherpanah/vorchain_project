@@ -119,10 +119,10 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: Dependabot (npm + actions), CodeQL and gitleaks (full history) were already in CI; added the `SBOM (CycloneDX)` job (anchore/sbom-action, artifact `sbom.cdx.json`). CSP and hardening headers: `apps/web/src/lib/security-headers.ts` (`security-headers.test.ts`, 5 tests) and `apps/web/e2e/csp.spec.ts` (7 tests, Chromium: strict headers on 4 pages, `connect-src` open only on /demo, zero CSP violations on landing and demo with the sample loaded). AI-off privacy: `e2e/demo.spec.ts` "privacy" and `e2e/demo-ai.spec.ts` (already green). Deviation: `connect-src https:` on /demo (host typed by the visitor); ADR-0018 updated. Note: `next build` exits 1 on main too in this sandbox (Next reports an advisory for 16.4.4); not caused by this task. CI run 46263822520 found WebKit failing on `upgrade-insecure-requests` (it upgrades http://localhost); removed in #84, WebKit/Firefox/Chromium csp + demo specs green.
 
 ## V-17 Architecture fitness tests and business-alignment doc
-- Status: todo
+- Status: in review
 - Depends on: V-10
 - Acceptance: dependency-graph check fails when the engine imports UI/network/AI; docs/architecture/business-alignment.md complete
-- Evidence:
+- Evidence: `pnpm check:architecture` (scripts/check-architecture.mjs, CI Lint job) reads every package.json and non-test source and fails on a forbidden internal dependency, on the engine importing React/Next/Node/HTTP/AI SDKs/any @vorchain package, on `@vorchain/llm` outside `apps/web/src/ai/gateway.ts`, and on a workspace missing from the allow-list. `scripts/architecture.test.mjs` (9 tests, run by `pnpm test:scripts`) covers each rule and the real tree. Manual mutation: `import 'react'` and `import '@vorchain/ui'` added to packages/engine/src/analyse.ts made the check exit 1 with 3 messages (reverted). docs/architecture/business-alignment.md (promise, rule, check, test table; graph; limits; trade-offs).
 
 ## V-18 Server-side hardening (only for server modules that exist)
 - Status: todo

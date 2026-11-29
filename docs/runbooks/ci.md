@@ -17,7 +17,7 @@ production deploys to Hetzner + Coolify, preview deployments and the GHCR image 
 
 | Job | Runs | Blocks merge |
 |---|---|---|
-| Lint | `pnpm format:check` + `pnpm lint` (ESLint incl. package boundaries) | yes |
+| Lint | `pnpm format:check` + `pnpm lint` (ESLint incl. package boundaries) + `pnpm check:architecture` (dependency graph, V-17) | yes |
 | PR title (Conventional Commit) | commitlint on the PR title, which becomes the squash commit | yes (PRs only) |
 | Typecheck | `pnpm typecheck` | yes |
 | Unit tests (coverage) | `pnpm coverage`; per-package gates; coverage uploaded as artifact `coverage` | yes |
