@@ -5,7 +5,7 @@ Status: **target architecture for Phase 1**, planned 2026-09-25, partly built (s
 exist yet; the backlog (`docs/backlog.md`) builds them step by step. Every PR that changes structure (new package,
 new container, new external service, changed data flow) **must update this file in the same PR**.
 
-Related: [glossary](glossary.md) (German ERP terms and code names) · [ADRs](../adr/) · [spec](../spec/phase-1-demo.md)
+Related: [business alignment](business-alignment.md) · [glossary](glossary.md) (German ERP terms and code names) · [ADRs](../adr/) · [spec](../spec/phase-1-demo.md)
 
 ## 1. Architecture in one paragraph
 

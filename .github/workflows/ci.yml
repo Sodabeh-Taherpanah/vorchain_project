@@ -37,6 +37,8 @@ jobs:
           turbo-cache-key: lint
       - run: pnpm format:check
       - run: pnpm lint
+      # V-17: package graph and engine purity, independent of ESLint (docs/architecture/business-alignment.md).
+      - run: pnpm check:architecture
 
   pr-title:
     name: PR title (Conventional Commit)
