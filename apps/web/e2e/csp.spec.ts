@@ -1,0 +1,63 @@
+/**
+ * Content Security Policy and security headers (V-16, AGENTS.md §3). Runs against `next start`,
+ * so it sees the real production headers. The policy must be strict AND not break the app: the
+ * demo loads its Web Worker, analyses the sample and opens the drawer with zero violations.
+ */
+import { expect, test, type Page } from '@playwright/test';
+
+import de from '../messages/de.json' with { type: 'json' };
+
+/** Collects `securitypolicyviolation` events the browser raises on the page. */
+async function trackViolations(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __csp: string[] };
+    w.__csp = [];
+    document.addEventListener('securitypolicyviolation', (event) => {
+      w.__csp.push(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+  });
+  return () => page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
+}
+
+test.describe('security headers', () => {
+  for (const path of ['/de', '/en', '/de/kontakt', '/en/demo']) {
+    test(`${path} sends a strict CSP and the hardening headers`, async ({ request }) => {
+      const response = await request.get(path);
+      const headers = response.headers();
+      const csp = headers['content-security-policy'] ?? '';
+      expect(csp).toContain("default-src 'self'");
+      expect(csp).toContain("object-src 'none'");
+      expect(csp).toContain("frame-ancestors 'none'");
+      expect(csp).not.toContain('unsafe-eval');
+      expect(headers['x-content-type-options']).toBe('nosniff');
+      expect(headers['x-frame-options']).toBe('DENY');
+      expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+      expect(headers['permissions-policy']).toContain('camera=()');
+    });
+  }
+
+  test('only the demo may connect to a model host', async ({ request }) => {
+    const demo = (await request.get('/de/demo')).headers()['content-security-policy'] ?? '';
+    const landing = (await request.get('/de')).headers()['content-security-policy'] ?? '';
+    expect(demo).toMatch(/connect-src [^;]*https:/);
+    expect(demo).toContain('http://localhost:*');
+    expect(landing).toContain("connect-src 'self'");
+    expect(landing).not.toContain('https:');
+  });
+});
+
+test('the demo runs under the CSP without a single violation', async ({ page }) => {
+  const violations = await trackViolations(page);
+  await page.goto('/de/demo');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: de.demo.dataSource.loadSample }).click();
+  await expect(page.getByRole('table').first()).toBeVisible();
+  expect(await violations()).toEqual([]);
+});
+
+test('the landing page runs under the CSP without a single violation', async ({ page }) => {
+  const violations = await trackViolations(page);
+  await page.goto('/de');
+  await page.waitForLoadState('networkidle');
+  expect(await violations()).toEqual([]);
+});
