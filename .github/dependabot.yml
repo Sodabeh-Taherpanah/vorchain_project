@@ -31,6 +31,14 @@ updates:
         versions: ['>=10']
       - dependency-name: '@eslint/js'
         versions: ['>=10']
+      # Playwright 1.65.x ships a Firefox build that crashes ("Page crashed") when axe runs its
+      # `nested-interactive` rule on /demo with results (reproduced locally; the same test passes on
+      # 1.63.0, with axe-core 4.13 and 4.14 alike). This failed every grouped dev-deps PR. Remove
+      # these entries once a Playwright release passes `pnpm test:e2e --project=firefox`.
+      - dependency-name: '@playwright/test'
+        versions: ['>=1.64']
+      - dependency-name: playwright-core
+        versions: ['>=1.64']
       # ADR-0002: Node 24 LTS; Node types follow the runtime major.
       - dependency-name: '@types/node'
         update-types: [version-update:semver-major]
