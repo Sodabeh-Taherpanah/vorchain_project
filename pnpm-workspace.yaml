@@ -43,4 +43,13 @@ minimumReleaseAgeExclude:
 overrides:
   handlebars: '>=4.7.10' # via eslint-plugin-boundaries (GHSA-8r5x-fm3f-whwj and related)
   source-map-js: '>=1.2.2' # via postcss (event-loop DoS advisory)
+  cross-spawn: '^7.1.2' # transitive via eslint, mcp sdk (Windows command injection advisory)
+  basic-ftp: '>=6.2.1' # transitive (Client.list() ReDoS advisory)
+  systeminformation: '>=5.33.16' # transitive (Windows command injection advisory)
+  'undici@>=8.0.0 <8.12.2': '>=8.12.2' # several DoS/TLS advisories; 7.x is not affected
+  'qs@<6.16.1': '>=6.16.1' # stringify DoS advisories
+  'minimatch@>=7.4.0 <11.0.8': '>=11.0.8' # ReDoS / memory advisories
+  'ws@>=8.0.0 <8.23.0': '>=8.23.0' # unbounded pong memory DoS
+  '@hono/node-server': '>=2.1.6' # path-separator and ECONNRESET advisories
+  'glob@>=13.0.5 <14.0.6': '>=14.0.6' # ignore-pattern brace expansion limit
   zod: '~4.6.6' # via eslint-plugin-react-hooks > zod-validation-error (memory exhaustion advisory)
