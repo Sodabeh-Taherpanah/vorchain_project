@@ -20,7 +20,9 @@ Writes:
 
 Seeded, so reruns are byte-identical.
 
-Run:  python3 packages/parsers/scripts/generate-python-fixtures.py
+Run:    pnpm --filter @vorchain/parsers fixtures          (regenerate in place)
+Check:  pnpm --filter @vorchain/parsers fixtures:check    (V-21: regenerate into a temp dir and
+        compare byte for byte with the committed files; exit 1 on any difference, writes nothing)
 (The JSON is written one row per line and is excluded from Prettier, so reruns stay byte-identical.)
 """
 import ast
@@ -29,6 +31,7 @@ import json
 import math
 import random
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -451,7 +454,7 @@ def write_json(path, cases, case_lines):
 GENERATOR = "packages/parsers/scripts/generate-python-fixtures.py"
 
 
-def main():
+def generate():
     FIXTURES.mkdir(parents=True, exist_ok=True)
     write_json(FIXTURES / "python-csv.json", csv_cases(), csv_case_lines)
     write_json(FIXTURES / "python-sniff.json", sniff_cases(), lambda case: [f"    {compact(case)}"])
@@ -459,5 +462,36 @@ def main():
     write_json(FIXTURES / "python-tables.json", table_cases(), table_case_lines)
 
 
+def files_under(root):
+    return {path.relative_to(root).as_posix(): path.read_bytes()
+            for path in sorted(root.rglob("*")) if path.is_file()}
+
+
+def check():
+    """Regenerates into a temp dir and compares with the committed fixtures; never writes them."""
+    global FIXTURES, CSV_DIR
+    committed = FIXTURES
+    with tempfile.TemporaryDirectory() as tmp:
+        FIXTURES = Path(tmp)
+        CSV_DIR = FIXTURES / "csv"
+        generate()
+        fresh, current = files_under(FIXTURES), files_under(committed)
+    # `.xlsx` and other hand-made fixtures are not generated here; compare only what we produce.
+    stale = sorted(name for name in fresh if current.get(name) != fresh[name])
+    if stale:
+        print("Fixtures differ from a fresh regeneration:", *stale, sep="\n  ", file=sys.stderr)
+        print("Run `pnpm --filter @vorchain/parsers fixtures` and commit the result.", file=sys.stderr)
+        return 1
+    print(f"{len(fresh)} generated fixtures are byte-identical.")
+    return 0
+
+
+def main(argv):
+    if argv[1:] == ["--check"]:
+        return check()
+    generate()
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main(sys.argv))

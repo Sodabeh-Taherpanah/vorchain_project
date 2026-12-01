@@ -184,6 +184,9 @@ jobs:
           turbo-cache-key: build
       - name: Gate scripts (unit tests)
         run: pnpm test:scripts
+      # V-21: a fresh regeneration from the Python prototype must equal the committed parser fixtures.
+      - name: Parser fixtures are byte-identical to a regeneration
+        run: pnpm --filter @vorchain/parsers fixtures:check
       - run: pnpm build
       - name: First-load JS of / stays within budget and baseline
         run: pnpm budget:bundle
