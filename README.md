@@ -9,6 +9,29 @@ Vorchain compares the ERP's *promised* supplier dates with each supplier's *real
 
 **Status:** Phase 1 in progress. Built: engine (Python parity), parsers, sample data, design system, the demo (upload, ranked table, drawer, exports, e2e) and the landing page sections. Not built yet: SEO metadata, legal pages content, contact form, analytics, security headers/CSP, Lighthouse CI and the production deploy. Verified status per task: [`docs/STATUS.md`](docs/STATUS.md).
 
+## How it works
+Everything below runs in the visitor's browser. No file content is uploaded.
+
+```mermaid
+flowchart LR
+    U([Planner]) -->|CSV / XLSX| W
+
+    subgraph Browser["Browser (nothing leaves it)"]
+        direction LR
+        W["apps/web<br/>Next.js UI + demo"] -->|Comlink| WK["Web Worker<br/>analysis.worker.ts"]
+        WK --> P["packages/parsers<br/>papaparse, SheetJS, zod"]
+        P -->|validated input| E["packages/engine<br/>supplier P80 delay,<br/>projection, ranking, why"]
+        E -->|ranked alerts| WK
+        WK -->|results| W
+        UI["packages/ui<br/>design system"] -.-> W
+    end
+
+    W --> R([Alerts: hidden risks,<br/>severity, next action])
+    PY[("reference/python-prototype<br/>golden/*.json")] -.->|parity tests| E
+```
+
+The dependency rule is `apps/web -> parsers -> engine` and `apps/web -> ui`. ESLint enforces it. `engine` and `ui` import nothing internal.
+
 ## Quick start
 Requires Node.js 24 LTS (see `.nvmrc`) and pnpm via Corepack (version pinned in `package.json`).
 
@@ -45,29 +68,6 @@ packages/sample-data  demo datasets and generator
 packages/ui           design system: Tailwind theme and React primitives
 packages/config       shared tsconfig, ESLint, Prettier and Vitest presets
 ```
-
-## How it works
-Everything below runs in the visitor's browser. No file content is uploaded.
-
-```mermaid
-flowchart LR
-    U([Planner]) -->|CSV / XLSX| W
-
-    subgraph Browser["Browser (nothing leaves it)"]
-        direction LR
-        W["apps/web<br/>Next.js UI + demo"] -->|Comlink| WK["Web Worker<br/>analysis.worker.ts"]
-        WK --> P["packages/parsers<br/>papaparse, SheetJS, zod"]
-        P -->|validated input| E["packages/engine<br/>supplier P80 delay,<br/>projection, ranking, why"]
-        E -->|ranked alerts| WK
-        WK -->|results| W
-        UI["packages/ui<br/>design system"] -.-> W
-    end
-
-    W --> R([Alerts: hidden risks,<br/>severity, next action])
-    PY[("reference/python-prototype<br/>golden/*.json")] -.->|parity tests| E
-```
-
-The dependency rule is `apps/web -> parsers -> engine` and `apps/web -> ui`. ESLint enforces it. `engine` and `ui` import nothing internal.
 
 ## Docs
 | | |
