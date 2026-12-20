@@ -1,3 +1,7 @@
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+
+import { localeFrom, pageMetadata } from '@/lib/seo.ts';
 import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from 'next-intl';
 
 import de from '../../../../messages/de.json';
@@ -5,6 +9,21 @@ import en from '../../../../messages/en.json';
 import type { ReportMessages } from '../../../components/demo/demo-analysis.tsx';
 import { DemoDataSource } from '../../../components/demo/demo-data-source.tsx';
 import { Container } from '@vorchain/ui/components/container';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const locale = await localeFrom(params);
+  const t = await getTranslations({ locale, namespace: 'demo' });
+  return pageMetadata(locale, '/demo', {
+    title: t('title'),
+    description: (await getTranslations({ locale, namespace: 'metadata.pages.demo' }))(
+      'description',
+    ),
+  });
+}
 
 // The results can be read in either language, independent of the page's (P1-17).
 const reportMessages: ReportMessages = { de: de.demo.report, en: en.demo.report };

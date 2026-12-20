@@ -1,0 +1,72 @@
+import { expect, test } from '@playwright/test';
+
+const PAGES = [
+  ['/de', '/en', 'de'],
+  ['/en', '/de', 'en'],
+  ['/de/demo', '/en/demo', 'de'],
+  ['/en/demo', '/de/demo', 'en'],
+  ['/de/kontakt', '/en/contact', 'de'],
+  ['/en/contact', '/de/kontakt', 'en'],
+  ['/de/impressum', '/en/legal-notice', 'de'],
+  ['/de/datenschutz', '/en/privacy', 'de'],
+] as const;
+
+test.describe('canonical and hreflang', () => {
+  for (const [path, otherPath, lang] of PAGES) {
+    test(`${path} has one canonical and hreflang links for de, en and x-default`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+
+      const canonical = page.locator('link[rel="canonical"]');
+      await expect(canonical).toHaveCount(1);
+      // The origin is the build-time `NEXT_PUBLIC_SITE_URL`, not the e2e port, so compare the path.
+      const href = (await canonical.getAttribute('href')) ?? '';
+      expect(new URL(href).pathname).toBe(path);
+
+      const entries = await page
+        .locator('link[rel="alternate"][hreflang]')
+        .evaluateAll((links) =>
+          links.map((l): [string, string] => [
+            l.getAttribute('hreflang') ?? '',
+            new URL(l.getAttribute('href') ?? '').pathname,
+          ]),
+        );
+      const alternates = new Map(entries);
+      expect([...alternates.keys()].sort()).toEqual(['de', 'en', 'x-default']);
+      expect(alternates.get('x-default')).toBe(alternates.get('de'));
+      expect([...alternates.values()]).toContain(otherPath);
+    });
+  }
+});
+
+test('builds without a production flag are hidden from search engines', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/de');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+
+  const robots = await (await request.get('/robots.txt')).text();
+  expect(robots).toContain('Disallow: /');
+  expect(robots).not.toContain('Sitemap:');
+});
+
+test('the sitemap lists every page in both locales with alternates', async ({ request }) => {
+  const response = await request.get('/sitemap.xml');
+  expect(response.status()).toBe(200);
+  const xml = await response.text();
+
+  expect(xml.match(/<loc>/g)).toHaveLength(10);
+  expect(xml).toContain('/de/kontakt</loc>');
+  expect(xml).toContain('/en/contact</loc>');
+  expect(xml).toContain('hreflang="x-default"');
+});
+
+test('pages carry their own title and Open Graph tags', async ({ page }) => {
+  await page.goto('/en/contact');
+  await expect(page).toHaveTitle(/^Contact | Vorchain$/);
+  await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_GB');
+  await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
+});

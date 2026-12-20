@@ -1,3 +1,6 @@
+import type { Metadata } from 'next';
+
+import { localeFrom, pageMetadata } from '@/lib/seo.ts';
 import { ContactCtaSection } from '@/components/sections/contact-cta-section.tsx';
 import { FaqSection } from '@/components/sections/faq-section.tsx';
 import { Hero } from '@/components/sections/hero.tsx';
@@ -6,6 +9,16 @@ import { PrivacySection } from '@/components/sections/privacy-section.tsx';
 import { HiddenRiskChart } from '@/components/sections/hidden-risk-chart.tsx';
 import { loadHiddenRiskSeries } from '@/lib/hidden-risk-series.ts';
 import { ProblemSection } from '@/components/sections/problem-section.tsx';
+
+/** The landing page keeps the site title and description from the layout. */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const locale = await localeFrom(params);
+  return pageMetadata(locale, '/');
+}
 
 /** Landing page (spec §3): static Server Components only, so `/` ships no page-specific JS.
  * The chart's data is computed by the engine while the page is generated (ADR-0011). */

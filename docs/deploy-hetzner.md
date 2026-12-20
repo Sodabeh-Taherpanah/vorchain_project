@@ -64,6 +64,7 @@ In the application's **Environment Variables**, add the keys from `.env.example`
 | Variable | Value | Build variable? |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://<your-domain>` | **yes** (compiled into the browser code) |
+| `NEXT_PUBLIC_SITE_ENV` | `production` on the live site only; leave unset on previews (they then send `noindex` and `Disallow: /`) | **yes** |
 | `NEXT_PUBLIC_ANALYTICS_DOMAIN` | your analytics domain, or leave unset (P1-26) | **yes** |
 | `MAIL_TRANSPORT` | `brevo` in production, `console` for previews | no |
 | `BREVO_API_KEY` | from Brevo (ADR-0007) | no, and mark it secret |

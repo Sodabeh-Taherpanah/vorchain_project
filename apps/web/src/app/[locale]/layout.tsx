@@ -11,6 +11,8 @@ import { SiteFooter } from '@/components/layout/site-footer.tsx';
 import { SiteHeader } from '@/components/layout/site-header.tsx';
 import { routing } from '@/i18n/routing.ts';
 import { fontVariables } from '@/lib/fonts.ts';
+import { localeFrom } from '@/lib/seo.ts';
+import { siteEnv } from '@/lib/site-url.ts';
 
 // Only the configured locales exist; any other `[locale]` value is a 404 at the edge of the tree.
 export const dynamicParams = false;
@@ -20,10 +22,20 @@ export function generateStaticParams(): { locale: string }[] {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-// Site-wide defaults; per-page metadata, canonical URLs and hreflang tags follow in P1-23.
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('metadata');
-  return { title: t('title'), description: t('description') };
+/**
+ * Site-wide defaults. Pages set their own title (the template adds the site name), description,
+ * canonical URL and `hreflang` alternates through `pageMetadata` (`lib/seo.ts`).
+ */
+export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
+  const locale = await localeFrom(params);
+  const t = await getTranslations({ locale, namespace: 'metadata' });
+  return {
+    metadataBase: new URL(siteEnv().origin),
+    applicationName: t('siteName'),
+    title: { default: t('title'), template: `%s | ${t('siteName')}` },
+    description: t('description'),
+    robots: siteEnv().indexable ? undefined : { index: false, follow: false },
+  };
 }
 
 /** Browser UI colour follows the page background in both schemes (tokens in globals.css). */

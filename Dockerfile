@@ -26,8 +26,10 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 # NEXT_PUBLIC_* values are inlined into the browser JavaScript at build time, so they are build
 # arguments, not runtime variables (Coolify passes them as build args).
 ARG NEXT_PUBLIC_SITE_URL
+ARG NEXT_PUBLIC_SITE_ENV
 ARG NEXT_PUBLIC_ANALYTICS_DOMAIN
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
+    NEXT_PUBLIC_SITE_ENV=$NEXT_PUBLIC_SITE_ENV \
     NEXT_PUBLIC_ANALYTICS_DOMAIN=$NEXT_PUBLIC_ANALYTICS_DOMAIN
 RUN pnpm --filter @vorchain/web build
 

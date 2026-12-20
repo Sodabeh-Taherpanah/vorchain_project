@@ -1,7 +1,16 @@
 {
   "metadata": {
     "title": "Vorchain: see the material shortages your ERP does not show",
-    "description": "Vorchain plans with your suppliers' real delivery delays and warns you about shortages before your ERP shows them. Your data never leaves your browser."
+    "description": "Vorchain plans with your suppliers' real delivery delays and warns you about shortages before your ERP shows them. Your data never leaves your browser.",
+    "siteName": "Vorchain",
+    "pages": {
+      "demo": {
+        "description": "Try Vorchain with sample data or your own files. The analysis runs entirely in your browser."
+      },
+      "contact": {
+        "description": "Talk to us about making your production's material planning safer with Vorchain."
+      }
+    }
   },
   "home": {
     "title": "See the material shortages your ERP does not show",
