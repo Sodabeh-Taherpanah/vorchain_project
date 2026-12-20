@@ -125,10 +125,11 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: `pnpm check:architecture` (scripts/check-architecture.mjs, CI Lint job) reads every package.json and non-test source and fails on a forbidden internal dependency, on the engine importing React/Next/Node/HTTP/AI SDKs/any @vorchain package, on `@vorchain/llm` outside `apps/web/src/ai/gateway.ts`, and on a workspace missing from the allow-list. `scripts/architecture.test.mjs` (9 tests, run by `pnpm test:scripts`) covers each rule and the real tree. Manual mutation: `import 'react'` and `import '@vorchain/ui'` added to packages/engine/src/analyse.ts made the check exit 1 with 3 messages (reverted). docs/architecture/business-alignment.md (promise, rule, check, test table; graph; limits; trade-offs).
 
 ## V-18 Server-side hardening (only for server modules that exist)
-- Status: todo
+- Status: doing (partial)
 - Depends on: V-08
 - Acceptance: health/readiness, timeouts, structured logs, OpenTelemetry flag, k6 result recorded
-- Evidence:
+- Evidence (partial): `GET /api/health` (apps/web/src/app/api/health/route.ts; route.test.ts; checked live with `next dev`: 200 `{"status":"ok"}`), Docker HEALTHCHECK now calls it, `lib/log.ts` JSON-line logger (log.test.ts). `pnpm lint`, `typecheck`, `test` green.
+- Still open: k6 result (script `perf/health.k6.js` written, k6 not installed here, run it and record p95), OpenTelemetry flag (no OTel dependency added; needs a decision), request timeouts (no server calls exist to time out), logger has no caller yet.
 
 ## V-11 Optional Java module (Spring AI)
 - Status: todo
@@ -137,7 +138,7 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence:
 
 ## V-21 Make fixture generation deterministic and keep it out of committed files
-- Status: in review
+- Status: done (merged #94)
 - Depends on: V-01
 - Note: found 2026-11-03. The tests do not rewrite `packages/parsers/test/fixtures/python-*.json`
   (verified: parsers tests in main leave `git status` clean). Only `scripts/generate-python-fixtures.py` writes them, by hand.
