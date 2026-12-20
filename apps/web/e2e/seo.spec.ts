@@ -70,3 +70,33 @@ test('pages carry their own title and Open Graph tags', async ({ page }) => {
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_GB');
   await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
 });
+
+for (const locale of ['de', 'en'] as const) {
+  test(`/${locale} embeds valid JSON-LD for the organization, the app and the FAQ`, async ({
+    page,
+  }) => {
+    await page.goto(`/${locale}`);
+
+    const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(raw).toHaveLength(1);
+    const graph = (JSON.parse(raw[0] ?? '{}') as { '@graph': { '@type': string }[] })['@graph'];
+    expect(graph.map((node) => node['@type'])).toEqual([
+      'Organization',
+      'SoftwareApplication',
+      'FAQPage',
+    ]);
+  });
+}
+
+for (const path of ['/de', '/en', '/de/demo', '/en/demo']) {
+  test(`${path} advertises an Open Graph image that serves as a PNG`, async ({ page, request }) => {
+    await page.goto(path);
+    const content = await page.locator('meta[property="og:image"]').getAttribute('content');
+    // The origin is the build-time site URL; fetch the same path from the test server.
+    const response = await request.get(new URL(content ?? '').pathname);
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+    expect((await response.body()).subarray(1, 4).toString()).toBe('PNG');
+  });
+}

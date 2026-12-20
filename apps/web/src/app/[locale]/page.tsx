@@ -8,6 +8,7 @@ import { HowItWorksSection } from '@/components/sections/how-it-works-section.ts
 import { PrivacySection } from '@/components/sections/privacy-section.tsx';
 import { HiddenRiskChart } from '@/components/sections/hidden-risk-chart.tsx';
 import { loadHiddenRiskSeries } from '@/lib/hidden-risk-series.ts';
+import { LandingStructuredData } from '@/components/seo/landing-structured-data.tsx';
 import { ProblemSection } from '@/components/sections/problem-section.tsx';
 
 /** The landing page keeps the site title and description from the layout. */
@@ -26,6 +27,7 @@ export default async function HomePage() {
   const { series } = await loadHiddenRiskSeries();
   return (
     <>
+      <LandingStructuredData />
       <Hero />
       <ProblemSection chart={<HiddenRiskChart series={series} />} />
       <HowItWorksSection />
