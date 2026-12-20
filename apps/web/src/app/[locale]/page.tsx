@@ -3,14 +3,18 @@ import { FaqSection } from '@/components/sections/faq-section.tsx';
 import { Hero } from '@/components/sections/hero.tsx';
 import { HowItWorksSection } from '@/components/sections/how-it-works-section.tsx';
 import { PrivacySection } from '@/components/sections/privacy-section.tsx';
+import { HiddenRiskChart } from '@/components/sections/hidden-risk-chart.tsx';
+import { loadHiddenRiskSeries } from '@/lib/hidden-risk-series.ts';
 import { ProblemSection } from '@/components/sections/problem-section.tsx';
 
-/** Landing page (spec §3): static Server Components only, so `/` ships no page-specific JS. */
-export default function HomePage() {
+/** Landing page (spec §3): static Server Components only, so `/` ships no page-specific JS.
+ * The chart's data is computed by the engine while the page is generated (ADR-0011). */
+export default async function HomePage() {
+  const { series } = await loadHiddenRiskSeries();
   return (
     <>
       <Hero />
-      <ProblemSection />
+      <ProblemSection chart={<HiddenRiskChart series={series} />} />
       <HowItWorksSection />
       <PrivacySection />
       <FaqSection />

@@ -19,6 +19,15 @@
         "promised": "Im ERP sieht der Bestand bis zum zugesagten Wareneingang gut aus.",
         "late": "Kommt die Ware wie üblich später, ist das Lager vorher leer.",
         "hidden": "Diese versteckten Risiken fallen erst auf, wenn die Linie steht."
+      },
+      "chart": {
+        "erp": "ERP-Sicht (zugesagte Termine)",
+        "realistic": "Realistische Sicht (echte Verspätung)",
+        "stockOut": "Fehlbestand",
+        "captionHidden": "Material {material}: Die ERP-Sicht zeigt in den nächsten {days} Tagen keinen Engpass. Mit der echten Lieferverspätung des Lieferanten ist der Bestand am {date} aufgebraucht, ohne Vorwarnung.",
+        "captionLater": "Material {material}: Die ERP-Sicht zeigt den Engpass erst ab {erpDate} an. Mit der echten Lieferverspätung des Lieferanten ist der Bestand schon am {date} aufgebraucht, also früher.",
+        "captionCalm": "Material {material}: In beiden Sichten reicht der Bestand in den nächsten {days} Tagen.",
+        "source": "Berechnet von der Vorchain-Engine aus den Beispieldaten."
       }
     },
     "howItWorks": {

@@ -19,6 +19,15 @@
         "promised": "In the ERP, stock looks fine until the promised receipt.",
         "late": "When the goods arrive late as usual, the shelf is empty before then.",
         "hidden": "These hidden risks only show up when the line stops."
+      },
+      "chart": {
+        "erp": "ERP view (promised dates)",
+        "realistic": "Realistic view (real delay)",
+        "stockOut": "Stock-out",
+        "captionHidden": "Material {material}: the ERP view shows no shortage in the next {days} days. With the supplier's real delay, stock runs out on {date}.",
+        "captionLater": "Material {material}: the ERP view shows the shortage only from {erpDate}. With the supplier's real delay, stock runs out earlier, on {date}.",
+        "captionCalm": "Material {material}: in both views stock lasts for the next {days} days.",
+        "source": "Computed by the Vorchain engine from the sample data."
       }
     },
     "howItWorks": {

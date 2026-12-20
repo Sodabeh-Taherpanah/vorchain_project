@@ -905,7 +905,7 @@ tasks, following the guide. Document order below is the work order.
 ---
 
 ## P1-22: Landing page: hidden-risk chart (build-time engine data, SVG)
-- [ ] Done
+- [x] Done
 - **Owner:** builder
 - **Why:** the visual signature of the brand, computed by the real engine (ADR-0011).
 - **Acceptance criteria:**
@@ -922,6 +922,8 @@ tasks, following the guide. Document order below is the work order.
 - **Packages:** `apps/web` (reads `engine`, `parsers`, `sample-data` at build time)
 - **Branch:** `feat/landing-hidden-risk-chart`
 - **Commits:** `feat(web): add hidden-risk chart rendered from engine output`
+- **Evidence:** `lib/hidden-risk-series.test.ts` (M0030 of the `de` sample is a hidden risk: realistic stock-out before the ERP view shows one); `chart-geometry.test.ts` (`seriesToPath`, `shortfallPath`, scale, ticks); `hidden-risk-chart.test.tsx` and `home-page.test.tsx` (SVG, dashed ERP line, shaded area, caption in de/en, dates per locale); e2e `landing.spec.ts` (16:10 box at 360 px, caption, no script in the figure); axe (`a11y.spec.ts`, 37 tests) and `csp.spec.ts` green on Chromium. Checked by eye in light/dark at 1280 and 360 px. `pnpm lint`, `typecheck`, `test` green. Reduced motion: the global rule in `theme.css` ends the reveal at once.
+- **Deviations from backlog:** the text alternative is the `figcaption` (the criterion allows caption or table); no Playwright visual snapshot (axe and size checks instead). `HomePage` is now async, so `home-page.test.tsx` and `pages.test.tsx` resolve it first.
 
 ---
 
