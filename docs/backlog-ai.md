@@ -119,7 +119,7 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: Dependabot (npm + actions), CodeQL and gitleaks (full history) were already in CI; added the `SBOM (CycloneDX)` job (anchore/sbom-action, artifact `sbom.cdx.json`). CSP and hardening headers: `apps/web/src/lib/security-headers.ts` (`security-headers.test.ts`, 5 tests) and `apps/web/e2e/csp.spec.ts` (7 tests, Chromium: strict headers on 4 pages, `connect-src` open only on /demo, zero CSP violations on landing and demo with the sample loaded). AI-off privacy: `e2e/demo.spec.ts` "privacy" and `e2e/demo-ai.spec.ts` (already green). Deviation: `connect-src https:` on /demo (host typed by the visitor); ADR-0018 updated. Note: `next build` exits 1 on main too in this sandbox (Next reports an advisory for 16.4.4); not caused by this task. CI run 46263822520 found WebKit failing on `upgrade-insecure-requests` (it upgrades http://localhost); removed in #84, WebKit/Firefox/Chromium csp + demo specs green.
 
 ## V-17 Architecture fitness tests and business-alignment doc
-- Status: in review
+- Status: done (merged #86)
 - Depends on: V-10
 - Acceptance: dependency-graph check fails when the engine imports UI/network/AI; docs/architecture/business-alignment.md complete
 - Evidence: `pnpm check:architecture` (scripts/check-architecture.mjs, CI Lint job) reads every package.json and non-test source and fails on a forbidden internal dependency, on the engine importing React/Next/Node/HTTP/AI SDKs/any @vorchain package, on `@vorchain/llm` outside `apps/web/src/ai/gateway.ts`, and on a workspace missing from the allow-list. `scripts/architecture.test.mjs` (9 tests, run by `pnpm test:scripts`) covers each rule and the real tree. Manual mutation: `import 'react'` and `import '@vorchain/ui'` added to packages/engine/src/analyse.ts made the check exit 1 with 3 messages (reverted). docs/architecture/business-alignment.md (promise, rule, check, test table; graph; limits; trade-offs).
@@ -137,10 +137,10 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence:
 
 ## V-21 Make fixture generation deterministic and keep it out of committed files
-- Status: todo
+- Status: in review
 - Depends on: V-01
 - Note: found 2026-11-03. The tests do not rewrite `packages/parsers/test/fixtures/python-*.json`
   (verified: parsers tests in main leave `git status` clean). Only `scripts/generate-python-fixtures.py` writes them, by hand.
   Old worktrees showed them as modified because Prettier reformatted them before `.prettierignore` listed the folder (#24).
 - Acceptance: one documented command regenerates the fixtures byte-identically; CI fails if a regenerate changes a committed file; no format or test step can modify them
-- Evidence:
+- Evidence: `pnpm --filter @vorchain/parsers fixtures` regenerates (two runs, `git status` clean); `fixtures:check` regenerates into a temp dir and compares bytes (23 files identical, exit 0; appending a byte to `csv/empty.csv` made it exit 1 naming the file, reverted). CI "Parser fixtures are byte-identical to a regeneration" step. No format step can touch them: `.prettierignore` lists `packages/parsers/test/fixtures/`, `.gitattributes` has `-text` on `csv/**`; parsers tests leave `git status` clean.

@@ -12,7 +12,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.pure.json && tsc --noEmit -p test",
     "test": "vitest run",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "fixtures": "python3 scripts/generate-python-fixtures.py",
+    "fixtures:check": "python3 scripts/generate-python-fixtures.py --check"
   },
   "dependencies": {
     "@vorchain/engine": "workspace:*",
