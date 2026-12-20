@@ -9,10 +9,11 @@ import HomePage from './page.tsx';
 
 const catalogs = { de, en } as const;
 
-function renderHome(locale: 'de' | 'en') {
+async function renderHome(locale: 'de' | 'en') {
+  const page = await HomePage();
   const { container } = render(
     <NextIntlClientProvider locale={locale} messages={catalogs[locale]}>
-      <HomePage />
+      {page}
     </NextIntlClientProvider>,
   );
   return { m: catalogs[locale].home, container };
@@ -22,8 +23,8 @@ describe.each([
   ['de', '/de/demo', '/de/kontakt'],
   ['en', '/en/demo', '/en/contact'],
 ] as const)('landing page (%s)', (locale, demoHref, contactHref) => {
-  it('keeps a logical heading outline: one h1, then one h2 per section', () => {
-    const { m } = renderHome(locale);
+  it('keeps a logical heading outline: one h1, then one h2 per section', async () => {
+    const { m } = await renderHome(locale);
 
     const outline = screen
       .getAllByRole('heading')
@@ -42,8 +43,8 @@ describe.each([
     ]);
   });
 
-  it('exposes every content section as a labelled region', () => {
-    const { m } = renderHome(locale);
+  it('exposes every content section as a labelled region', async () => {
+    const { m } = await renderHome(locale);
 
     for (const name of [
       m.title,
@@ -57,8 +58,8 @@ describe.each([
     }
   });
 
-  it('leads from the hero to the demo with a localized link', () => {
-    const { m } = renderHome(locale);
+  it('leads from the hero to the demo with a localized link', async () => {
+    const { m } = await renderHome(locale);
 
     const hero = within(screen.getByRole('region', { name: m.title }));
     expect(hero.getByRole('link', { name: m.hero.cta }).getAttribute('href')).toBe(demoHref);
@@ -67,15 +68,15 @@ describe.each([
     );
   });
 
-  it('ends with a call to action that links the localized contact page', () => {
-    const { m } = renderHome(locale);
+  it('ends with a call to action that links the localized contact page', async () => {
+    const { m } = await renderHome(locale);
 
     const cta = within(screen.getByRole('region', { name: m.cta.title }));
     expect(cta.getByRole('link', { name: m.cta.button }).getAttribute('href')).toBe(contactHref);
   });
 
-  it('states the privacy promise and links to the test that proves it', () => {
-    const { m } = renderHome(locale);
+  it('states the privacy promise and links to the test that proves it', async () => {
+    const { m } = await renderHome(locale);
 
     const privacy = within(screen.getByRole('region', { name: m.privacy.title }));
     const proof = privacy.getByRole('link', { name: new RegExp(m.privacy.proofLink) });
@@ -83,8 +84,8 @@ describe.each([
     expect(proof.getAttribute('rel')).toBe('noopener noreferrer');
   });
 
-  it('renders the FAQ as native, closed disclosures (no client JS)', () => {
-    const { m } = renderHome(locale);
+  it('renders the FAQ as native, closed disclosures (no client JS)', async () => {
+    const { m } = await renderHome(locale);
 
     const faq = screen.getByRole('region', { name: m.faq.title });
     const items = faq.querySelectorAll('details');
@@ -96,12 +97,21 @@ describe.each([
   });
 });
 
-describe('hidden-risk chart slot', () => {
-  it('reserves its box with a fixed aspect ratio so P1-22 adds no layout shift', () => {
-    const { container } = renderHome('de');
+describe.each(['de', 'en'] as const)('hidden-risk chart (%s)', (locale) => {
+  it('draws the engine output as SVG with a text alternative and no client JS', async () => {
+    const { container } = await renderHome(locale);
 
-    const slot = container.querySelector('[data-testid="hidden-risk-chart-slot"]');
-    expect(slot?.className).toMatch(/aspect-\[/);
-    expect(slot?.getAttribute('aria-hidden')).toBe('true');
+    const figure = within(container).getByTestId('hidden-risk-chart');
+    const svg = figure.querySelector('svg');
+    expect(svg?.getAttribute('aria-hidden')).toBe('true');
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 640 400');
+    expect(svg?.getAttribute('class')).toMatch(/aspect-\[/);
+    // ERP (dashed) and realistic lines, one shaded stock-out area.
+    expect(svg?.querySelectorAll('path[stroke-dasharray]')).toHaveLength(1);
+    expect(svg?.querySelector('path[fill-opacity]')?.getAttribute('d')).toMatch(/^M/);
+    const caption = figure.querySelector('figcaption')?.textContent ?? '';
+    expect(caption).toContain('M0030');
+    expect(caption).toContain(catalogs[locale].home.problem.chart.source);
+    expect(figure.querySelector('script, [data-nimg]')).toBeNull();
   });
 });

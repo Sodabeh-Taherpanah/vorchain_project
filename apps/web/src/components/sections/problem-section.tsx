@@ -1,14 +1,15 @@
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { Section } from './section.tsx';
 
 const POINTS = ['promised', 'late', 'hidden'] as const;
 
 /**
- * "Das Problem": why the ERP view is too optimistic. The figure slot keeps the space for the
- * hidden-risk chart (P1-22) so it can land without shifting the layout.
+ * "Das Problem": why the ERP view is too optimistic. `chart` is the hidden-risk figure (P1-22); the
+ * page loads its data, so this section stays a plain synchronous Server Component.
  */
-export function ProblemSection() {
+export function ProblemSection({ chart }: { chart: ReactNode }) {
   const t = useTranslations('home.problem');
 
   return (
@@ -25,23 +26,8 @@ export function ProblemSection() {
             ))}
           </ul>
         </div>
-        <ChartSlot />
+        {chart}
       </div>
     </Section>
-  );
-}
-
-/**
- * Reserved box for the hidden-risk chart. A fixed aspect ratio gives it its final height before
- * the chart exists, so P1-22 adds no layout shift (CLS budget < 0.05). Hidden from assistive tech
- * while empty; the chart brings its own text alternative.
- */
-function ChartSlot() {
-  return (
-    <div
-      data-testid="hidden-risk-chart-slot"
-      aria-hidden="true"
-      className="aspect-[16/10] w-full rounded-xl border bg-card"
-    />
   );
 }

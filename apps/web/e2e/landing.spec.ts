@@ -60,13 +60,18 @@ test('FAQ disclosures open and close with the keyboard', async ({ page }) => {
   await expect(answer).toBeHidden();
 });
 
-test('the reserved chart slot keeps its height on load (no layout shift)', async ({ page }) => {
+test('the hidden-risk chart is in the first paint at a fixed 16:10 box and has a text alternative', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('/de');
 
-  const box = await page.getByTestId('hidden-risk-chart-slot').boundingBox();
+  const figure = page.getByTestId('hidden-risk-chart');
+  const svgBox = await figure.locator('svg').first().boundingBox();
 
-  // 16:10 of the 328 px content width at 360 px (16 px gutters).
-  expect(box?.width).toBe(328);
-  expect(box?.height).toBe(205);
+  // 16:10 of the 294 px inner width (328 px figure minus 2 x 1 px border and 2 x 16 px padding).
+  expect(svgBox?.width).toBe(294);
+  expect(svgBox?.height).toBeCloseTo(183.75, 1);
+  await expect(figure.locator('figcaption')).toContainText('M0030');
+  expect(await figure.locator('script').count()).toBe(0);
 });

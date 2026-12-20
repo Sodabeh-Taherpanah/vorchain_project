@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import type { ComponentType } from 'react';
+import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import de from '../../../messages/de.json';
@@ -13,24 +13,25 @@ import HomePage from './page.tsx';
 
 const catalogs = { de, en } as const;
 
-const pages: readonly [string, ComponentType, (messages: typeof de) => string][] = [
-  ['home', HomePage, (m) => m.home.title],
-  ['demo', DemoPage, (m) => m.demo.title],
-  ['kontakt', KontaktPage, (m) => m.contact.title],
-  ['impressum', ImpressumPage, (m) => m.legalNotice.title],
-  ['datenschutz', DatenschutzPage, (m) => m.privacy.title],
+// The home page is an async Server Component (it loads engine data), so it is resolved once here.
+const pages: readonly [string, ReactNode, (messages: typeof de) => string][] = [
+  ['home', await HomePage(), (m) => m.home.title],
+  ['demo', <DemoPage key="demo" />, (m) => m.demo.title],
+  ['kontakt', <KontaktPage key="kontakt" />, (m) => m.contact.title],
+  ['impressum', <ImpressumPage key="impressum" />, (m) => m.legalNotice.title],
+  ['datenschutz', <DatenschutzPage key="datenschutz" />, (m) => m.privacy.title],
 ];
 
 // Pages read their locale from next-intl, so each render supplies one catalog.
 const cases = (['de', 'en'] as const).flatMap((locale) =>
-  pages.map(([name, Page, title]) => ({ locale, name, Page, title: title(catalogs[locale]) })),
+  pages.map(([name, page, title]) => ({ locale, name, page, title: title(catalogs[locale]) })),
 );
 
-describe.each(cases)('$name page ($locale)', ({ locale, Page, title }) => {
+describe.each(cases)('$name page ($locale)', ({ locale, page, title }) => {
   it('renders exactly one level-1 heading with the localized title', () => {
     render(
       <NextIntlClientProvider locale={locale} messages={catalogs[locale]}>
-        <Page />
+        {page}
       </NextIntlClientProvider>,
     );
 

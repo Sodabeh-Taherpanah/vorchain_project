@@ -24,7 +24,7 @@ was not re-run in this audit; CI runs it on three browsers.
 | P1-29, P1-29b, P1-30 design system, shell | Done | Done | `packages/ui/src/components/*`, `components/layout/*`, `docs/design/README.md` |
 | P1-31 landing visual design | Open | Open | branch `feat/ui-landing-design` has no commits beyond main |
 | P1-32 demo visual pass | Open | Open | none |
-| P1-22 hidden-risk chart | Open | Open | no landing chart component |
+| P1-22 hidden-risk chart | Done | Done | `components/sections/hidden-risk-chart.tsx`, `chart-geometry.ts`, `lib/hidden-risk-series.ts` |
 | P1-23 SEO | Open | Open | no `sitemap.ts`, `robots.ts` or JSON-LD in `apps/web/src` |
 | P1-24 legal pages | Open | Open | `impressum`, `datenschutz` routes exist but only as stubs (`page-stub.tsx`) |
 | P1-25 contact form | Open | Open | no Server Action; `kontakt` is a stub; `.env.example` and compose already list the mail variables |

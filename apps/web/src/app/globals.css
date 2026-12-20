@@ -50,3 +50,18 @@
     display: none;
   }
 }
+
+/* Landing hidden-risk chart: lines are revealed left to right once. The global
+   prefers-reduced-motion rule in the UI theme collapses this to the final frame. */
+@keyframes hidden-risk-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hidden-risk-draw {
+  animation: hidden-risk-reveal 1.4s ease-out both;
+}
