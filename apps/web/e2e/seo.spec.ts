@@ -85,6 +85,14 @@ for (const locale of ['de', 'en'] as const) {
       'SoftwareApplication',
       'FAQPage',
     ]);
+
+    // The structured data must not say anything the visible FAQ does not.
+    const faq = graph.find((node) => node['@type'] === 'FAQPage') as unknown as {
+      mainEntity: { name: string }[];
+    };
+    const visible = await page.locator('#faq').innerText();
+    expect(faq.mainEntity.length).toBeGreaterThan(0);
+    for (const { name } of faq.mainEntity) expect(visible).toContain(name);
   });
 }
 

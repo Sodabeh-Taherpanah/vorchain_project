@@ -122,6 +122,21 @@ describe('generateMetadata', () => {
     expect(metadata.robots).toEqual({ index: false, follow: false });
   });
 
+  it('lets search engines in on the production site and bases URLs on its origin', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://vorchain.example/');
+    try {
+      const metadata = await generateMetadata({
+        children: null,
+        params: Promise.resolve({ locale: 'en' }),
+      });
+      expect(metadata.robots).toBeUndefined();
+      expect(String(metadata.metadataBase)).toBe('https://vorchain.example/');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('answers an unknown locale with a 404', async () => {
     await expect(
       generateMetadata({ children: null, params: Promise.resolve({ locale: 'fr' }) }),
