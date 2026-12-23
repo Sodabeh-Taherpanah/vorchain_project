@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { addDays, addWorkdays, isWorkday, parseIsoDate, type IsoDate } from './dates.ts';
@@ -216,7 +216,7 @@ describe('projectStock properties', () => {
   });
 
   it('adding a receipt never makes the first stock-out or below-safety day earlier', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(base, offset, fc.integer({ min: 1, max: 300 }), (input, n, qty) => {
         const before = projectStock({ ...input, asOf: AS_OF });
         const receipts = new Map(input.receiptsByDay);
@@ -234,7 +234,7 @@ describe('projectStock properties', () => {
   });
 
   it('minStock <= onHand, and a stock-out is never before the first below-safety day', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(base, (input) => {
         const result = projectStock({ ...input, asOf: AS_OF });
         expect(result.minStock).toBeLessThanOrEqual(input.onHand);
@@ -256,7 +256,7 @@ describe('projectStock properties', () => {
   const notOverdue = fc.integer({ min: 0, max: 35 });
 
   it('delaying a receipt never postpones or removes a problem (the hidden-risk direction)', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(
         base,
         notOverdue,
@@ -279,7 +279,7 @@ describe('projectStock properties', () => {
   });
 
   it('adding demand never postpones or removes a problem', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(base, offset, fc.integer({ min: 1, max: 300 }), (input, n, qty) => {
         const before = projectStock({ ...input, asOf: AS_OF });
         const demand = new Map(input.demandByDay);
@@ -315,7 +315,7 @@ describe('projectStock properties', () => {
       promised: notOverdue,
       qty: fc.integer({ min: 1, max: 300 }),
     });
-    fc.assert(
+    void fc.assert(
       fc.property(base, fc.array(order, { maxLength: 8 }), (input, rows) => {
         const pos = rows.map((r, i) => ({
           poId: poId(`P${String(i)}`),
@@ -375,7 +375,7 @@ describe('projectionWindow and projectOverWindow', () => {
       demandByDay: schedule,
       receiptsByDay: schedule,
     });
-    fc.assert(
+    void fc.assert(
       fc.property(
         fc.integer({ min: -2, max: 30 }),
         fc.array(view, { maxLength: 5 }),
@@ -512,7 +512,7 @@ describe('projectionSeries', () => {
       delay: fc.integer({ min: 0, max: 6 }),
       horizonDays: fc.integer({ min: 0, max: 30 }),
     });
-    fc.assert(
+    void fc.assert(
       fc.property(inputArb, (arb) => {
         const [onHand1, safety1, onHand2] = arb.materials;
         const input: AnalysisInput = {

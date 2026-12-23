@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { pyRound } from './rounding.ts';
@@ -137,7 +137,7 @@ describe('pyRound properties', () => {
   const digits = fc.integer({ min: 0, max: 6 });
 
   it('is idempotent', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(finite, digits, (x, n) => {
         const once = pyRound(x, n);
         expect(pyRound(once, n)).toBe(once);
@@ -146,7 +146,7 @@ describe('pyRound properties', () => {
   });
 
   it('stays within half a unit of the last kept digit', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(finite, digits, (x, n) => {
         const unit = 10 ** -n;
         // Tiny slack for converting the decimal result back to the nearest double.
@@ -156,7 +156,7 @@ describe('pyRound properties', () => {
   });
 
   it('is odd-symmetric: pyRound(-x, n) === -pyRound(x, n)', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(finite, digits, (x, n) => {
         expect(pyRound(-x, n)).toBe(-pyRound(x, n));
       }),
@@ -164,7 +164,7 @@ describe('pyRound properties', () => {
   });
 
   it('rounds i + f (0 <= f < 0.5) down to i', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(
         fc.integer({ min: -1e6, max: 1e6 }),
         fc.double({ min: 0, max: 0.49, noNaN: true }),
@@ -176,7 +176,7 @@ describe('pyRound properties', () => {
   });
 
   it('rounds exact .5 ties to the even neighbour', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(fc.integer({ min: -1e6, max: 1e6 }), (i) => {
         const rounded = pyRound(i + 0.5);
         expect(rounded % 2 === 0).toBe(true);
@@ -192,7 +192,7 @@ describe('pyRound properties', () => {
       const scaled = Math.abs(x) * 10 ** n;
       return scaled - Math.floor(scaled) === 0.5;
     };
-    fc.assert(
+    void fc.assert(
       fc.property(
         finite.filter((x) => x !== 0),
         digits,

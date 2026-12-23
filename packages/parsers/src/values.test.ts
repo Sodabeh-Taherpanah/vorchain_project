@@ -1,5 +1,5 @@
 import { addDays, type IsoDate } from '@vorchain/engine';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { dateFromSerial, parseDate, parseNumber } from './values.ts';

@@ -4,7 +4,7 @@
  * whole rows. Every cell is a unique
  * token, so any token found in an error or warning can be traced back to where it came from.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { loadTables } from './assemble.ts';
@@ -99,7 +99,7 @@ describe('loadTables privacy', () => {
   // Fewer runs: each one writes and reads up to seven workbooks.
   it('keeps the same guarantee for files read from XLSX', { timeout: 30_000 }, async () => {
     await fc.assert(
-      fc.asyncProperty(fc.array(fileSpec, { maxLength: 7 }), async (specs) => {
+      fc.property(fc.array(fileSpec, { maxLength: 7 }), async (specs) => {
         expectPrivateIssues(await Promise.all(specs.map((spec, i) => viaXlsx(buildFile(i, spec)))));
       }),
       { seed: 20260930, numRuns: 25 },
