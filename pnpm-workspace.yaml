@@ -41,6 +41,7 @@ minimumReleaseAgeExclude:
 
 # Security overrides (pnpm audit). Remove when the parent package ships a patched range.
 overrides:
+  es-toolkit: '>=1.53.1' # via recharts (GHSA-mc5p-3gj7-h877: compat template code injection)
   handlebars: '>=4.7.10' # via eslint-plugin-boundaries (GHSA-8r5x-fm3f-whwj and related)
   source-map-js: '>=1.2.2' # via postcss (event-loop DoS advisory)
   zod: '~4.6.6' # via eslint-plugin-react-hooks > zod-validation-error (memory exhaustion advisory)
