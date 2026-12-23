@@ -17,8 +17,8 @@
     "mutation": "stryker run"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5.1.2",
     "@vorchain/config": "workspace:*",
