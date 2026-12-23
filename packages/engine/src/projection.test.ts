@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { addDays, addWorkdays, isWorkday, parseIsoDate, type IsoDate } from './dates.ts';
