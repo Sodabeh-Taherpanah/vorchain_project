@@ -19,7 +19,7 @@
     "coverage": "turbo run coverage",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lhci": "lhci autorun --config=lighthouserc.json",
+    "lhci": "NEXT_PUBLIC_SITE_ENV=production pnpm --filter @vorchain/web exec next build && lhci autorun --config=lighthouserc.json",
     "bench": "pnpm --filter @vorchain/engine bench && pnpm --filter @vorchain/sample-data bench",
     "bench:gate": "pnpm --filter @vorchain/sample-data bench:scale --out \"$PWD/perf/bench-current.json\" && node scripts/bench-gate.mjs perf/bench-current.json",
     "bench:update": "pnpm --filter @vorchain/sample-data bench:scale --out \"$PWD/perf/bench-current.json\" && node scripts/bench-gate.mjs perf/bench-current.json --update",

@@ -66,7 +66,7 @@ test('the sitemap lists every page in both locales with alternates', async ({ re
 
 test('pages carry their own title and Open Graph tags', async ({ page }) => {
   await page.goto('/en/contact');
-  await expect(page).toHaveTitle(/^Contact | Vorchain$/);
+  await expect(page).toHaveTitle(/^Contact \| Vorchain$/);
   await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_GB');
   await expect(page.locator('meta[property="og:url"]')).toHaveCount(1);
 });
