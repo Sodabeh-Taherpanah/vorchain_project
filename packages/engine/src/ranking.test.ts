@@ -219,7 +219,7 @@ describe('rankByScore', () => {
       fc.integer({ min: 0, max: 6 }).map((n) => n / 2),
       { maxLength: 40 },
     );
-    fc.assert(
+    void fc.assert(
       fc.property(scores, (values) => {
         const ranked = rankByScore(values.map((score, index) => ({ score, index })));
         for (let i = 1; i < ranked.length; i += 1) {

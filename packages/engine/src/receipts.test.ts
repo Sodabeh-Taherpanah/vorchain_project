@@ -154,7 +154,7 @@ describe('buildReceipts', () => {
       qty: fc.integer({ min: 1, max: 500 }),
       promised: day,
     });
-    fc.assert(
+    void fc.assert(
       fc.property(fc.array(order, { maxLength: 30 }), (rows) => {
         const pos = rows.map((r, i) =>
           po(`P${String(i)}`, r.material, r.supplier, r.qty, r.promised),

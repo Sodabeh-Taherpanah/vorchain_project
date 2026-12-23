@@ -68,7 +68,7 @@ describe('parseIsoDate', () => {
   });
 
   it('round-trips every calendar date produced by the UTC helpers', () => {
-    fc.assert(fc.property(dateArb, (date) => parseIsoDate(date).ok));
+    void fc.assert(fc.property(dateArb, (date) => parseIsoDate(date).ok));
   });
 });
 
@@ -127,7 +127,7 @@ describe('addDays and diffDays (calendar days)', () => {
   });
 
   it('property: diffDays(a, addDays(a, n)) === n', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(dateArb, fc.integer({ min: -2000, max: 2000 }), (a, n) => {
         expect(diffDays(a, addDays(a, n))).toBe(n);
       }),
@@ -154,7 +154,7 @@ describe('weekday and isWorkday (Monday = 0, like Python date.weekday())', () =>
   });
 
   it('property: the weekday repeats every 7 days', () => {
-    fc.assert(fc.property(dateArb, (a) => weekday(addDays(a, 7)) === weekday(a)));
+    void fc.assert(fc.property(dateArb, (a) => weekday(addDays(a, 7)) === weekday(a)));
   });
 });
 
@@ -187,7 +187,7 @@ describe('addWorkdays (port of add_workdays)', () => {
   });
 
   it('property: a non-zero shift always lands on a working day', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(
         dateArb,
         fc.integer({ min: -60, max: 60 }).filter((n) => n !== 0),
@@ -220,7 +220,7 @@ describe('workdaysBetween (port of workdays_between)', () => {
   });
 
   it('property: workdaysBetween(a, addWorkdays(a, n)) === n for a working day a', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(weekdayDateArb, fc.integer({ min: -60, max: 60 }), (a, n) => {
         expect(workdaysBetween(a, addWorkdays(a, n))).toBe(n);
       }),
@@ -228,7 +228,7 @@ describe('workdaysBetween (port of workdays_between)', () => {
   });
 
   it('property: antisymmetric (swapping the dates flips the sign)', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(dateArb, fc.integer({ min: -60, max: 60 }), (a, n) => {
         const b = addDays(a, n);
         expect(workdaysBetween(b, a)).toBe(-workdaysBetween(a, b) || 0);
