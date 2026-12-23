@@ -115,3 +115,23 @@ describe.each(['de', 'en'] as const)('hidden-risk chart (%s)', (locale) => {
     expect(figure.querySelector('script, [data-nimg]')).toBeNull();
   });
 });
+
+describe.each(['de', 'en'] as const)('structured data (%s)', (locale) => {
+  it('embeds Organization, SoftwareApplication and a FAQPage with the visible questions', async () => {
+    const { container } = await renderHome(locale);
+
+    const script = container.querySelector('script[type="application/ld+json"]');
+    const graph = (JSON.parse(script?.textContent ?? '{}') as { '@graph': { '@type': string }[] })[
+      '@graph'
+    ];
+    expect(graph.map((node) => node['@type'])).toEqual([
+      'Organization',
+      'SoftwareApplication',
+      'FAQPage',
+    ]);
+
+    const faq = graph[2] as unknown as { mainEntity: { name: string }[] };
+    const visible = [...container.querySelectorAll('details summary')].map((s) => s.textContent);
+    expect(faq.mainEntity.map((q) => q.name)).toEqual(visible);
+  });
+});

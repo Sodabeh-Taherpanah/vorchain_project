@@ -928,7 +928,7 @@ tasks, following the guide. Document order below is the work order.
 ---
 
 ## P1-23: SEO: metadata, sitemap, robots, hreflang, JSON-LD, OG images
-- [ ] Done
+- [x] Done
 - **Owner:** builder
 - **Why:** German search visibility and good link previews (AGENTS.md §5 SEO).
 - **Acceptance criteria:**
@@ -948,6 +948,8 @@ tasks, following the guide. Document order below is the work order.
 - **Commits:**
   - `feat(seo): add localized metadata, canonical and hreflang`
   - `feat(seo): add sitemap, robots, json-ld and og images`
+- **Evidence:** unit: `lib/site-url.test.ts` (zod env, trailing slash, production flag), `lib/seo.test.ts` (canonical, hreflang incl. x-default, Open Graph, 404 locale), `app/sitemap.test.ts` (10 entries with alternates, robots disallow and production allow), `app/[locale]/layout.test.tsx` (title template, metadataBase, noindex), `lib/structured-data.test.ts` (graph shape, `<` and U+2028/9 escaped), `home-page.test.tsx` (FAQPage questions equal the visible ones). e2e `seo.spec.ts` (17 tests, Chromium): one canonical and `de`/`en`/`x-default` hreflang on 8 pages, robots.txt and sitemap.xml, noindex meta, JSON-LD parses on `/de` and `/en`, og:image serves `image/png` on `/`, `/demo` in both locales. Full Chromium e2e 168/168, `pnpm lint`, `typecheck`, `test` (430) green. Build lists both OG images as static (one per locale).
+- **Deviations from backlog:** (1) OG images use the default `next/og` font, not a bundled one: satori cannot read the woff2 files `next/font` downloads, so a bundled font would need a new font dependency; umlauts render fine. (2) New build variable `NEXT_PUBLIC_SITE_ENV` (`production` or `preview`, default `preview`) decides robots and the `noindex` meta tag; set it to `production` on the live site (`.env.example`, Dockerfile, compose, deploy doc). (3) Added dependency `zod` to `apps/web` for the env check. (4) OG colours are literals in `lib/og-palette.ts` because satori cannot read CSS variables.
 
 ---
 

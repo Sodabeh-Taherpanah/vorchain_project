@@ -7,7 +7,7 @@ Status of the local development setup, last updated 2026-09-25.
 | Step | Result |
 |---|---|
 | Node LTS via nvm | v24.21.0, set as nvm default (`nvm alias default 'lts/*'`) |
-| pnpm via corepack | 12.6.0 (`corepack enable && corepack prepare pnpm@latest --activate`) |
+| pnpm via corepack | 12.10.0 (`corepack enable && corepack prepare pnpm@latest --activate`) |
 | `git init -b main` | Repo created on `main`. No commits yet, everything untracked. |
 | Homebrew git | 2.55.0 installed and linked at `/usr/local/bin/git` (`brew link --overwrite git`) |
 
@@ -40,7 +40,7 @@ Status of the local development setup, last updated 2026-09-25.
       Check with `clang --version` and `/usr/bin/git --version`.
 - [x] **Git identity.** Already set globally (`user.name` and `user.email`).
 - [x] **Add a `.gitignore` and make the first commit.** Done 2026-09-25 (`docs: add project rules, spec and agent definitions`).
-- [x] **Create `package.json`** with `"packageManager": "pnpm@12.6.0"` so corepack uses the same pnpm everywhere, then run `pnpm install`.
+- [x] **Create `package.json`** with `"packageManager": "pnpm@12.10.0"` so corepack uses the same pnpm everywhere, then run `pnpm install`.
       Done in Task 0. The repo's `.npmrc` sets `registry=https://registry.npmjs.org/`, but the
       `NPM_CONFIG_*` variables above still override it until they are removed; until then prefix
       commands with `NPM_CONFIG_REGISTRY=https://registry.npmjs.org/ NPM_CONFIG_STRICT_SSL=true`.

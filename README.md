@@ -37,7 +37,7 @@ Requires Node.js 24 LTS (see `.nvmrc`) and pnpm via Corepack (version pinned in 
 
 ```sh
 nvm use            # Node 24
-corepack enable    # pnpm 12.6.0 from "packageManager"
+corepack enable    # pnpm 12.10.0 from "packageManager"
 pnpm i             # installs dependencies and the git hooks (lefthook)
 pnpm dev           # http://localhost:3000
 ```

@@ -19,14 +19,11 @@ const catalogs = { de, en } as const;
 const request = vi.hoisted((): { locale: 'de' | 'en' } => ({ locale: 'de' }));
 
 vi.mock('next-intl/server', () => ({
-  getTranslations: (namespace: 'metadata') =>
-    Promise.resolve(
-      createTranslator({
-        locale: request.locale,
-        messages: catalogs[request.locale],
-        namespace,
-      }),
-    ),
+  getTranslations: (arg: 'metadata' | { locale: 'de' | 'en'; namespace: 'metadata' }) => {
+    const { locale, namespace } =
+      typeof arg === 'string' ? { locale: request.locale, namespace: arg } : arg;
+    return Promise.resolve(createTranslator({ locale, messages: catalogs[locale], namespace }));
+  },
   getMessages: () => Promise.resolve(catalogs[request.locale]),
 }));
 
@@ -100,19 +97,49 @@ describe('LocaleLayout', () => {
 });
 
 describe('generateMetadata', () => {
-  beforeEach(() => {
-    request.locale = 'de';
-  });
-
   it.each(['de', 'en'] as const)(
-    'uses the %s title and description from the message catalog',
+    'uses the %s title, title template and description from the message catalog',
     async (locale) => {
-      request.locale = locale;
+      const metadata = await generateMetadata({
+        children: null,
+        params: Promise.resolve({ locale }),
+      });
 
-      await expect(generateMetadata()).resolves.toEqual({
-        title: catalogs[locale].metadata.title,
+      expect(metadata).toMatchObject({
+        applicationName: 'Vorchain',
+        title: { default: catalogs[locale].metadata.title, template: '%s | Vorchain' },
         description: catalogs[locale].metadata.description,
       });
+      expect(String(metadata.metadataBase)).toBe('http://localhost:3000/');
     },
   );
+
+  it('keeps preview and local builds out of search results', async () => {
+    const metadata = await generateMetadata({
+      children: null,
+      params: Promise.resolve({ locale: 'de' }),
+    });
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
+  it('lets search engines in on the production site and bases URLs on its origin', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://vorchain.example/');
+    try {
+      const metadata = await generateMetadata({
+        children: null,
+        params: Promise.resolve({ locale: 'en' }),
+      });
+      expect(metadata.robots).toBeUndefined();
+      expect(String(metadata.metadataBase)).toBe('https://vorchain.example/');
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it('answers an unknown locale with a 404', async () => {
+    await expect(
+      generateMetadata({ children: null, params: Promise.resolve({ locale: 'fr' }) }),
+    ).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
+  });
 });
