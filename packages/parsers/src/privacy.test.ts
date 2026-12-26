@@ -87,8 +87,8 @@ async function viaXlsx(file: RawTable): Promise<RawTable> {
 }
 
 describe('loadTables privacy', () => {
-  it('puts at most the one offending cell of the reported line and column into each issue', () => {
-    fc.assert(
+  it('puts at most the one offending cell of the reported line and column into each issue', async () => {
+    await fc.assert(
       fc.property(fc.array(fileSpec, { maxLength: 7 }), (specs) => {
         expectPrivateIssues(specs.map((spec, i) => buildFile(i, spec)));
       }),
