@@ -1105,22 +1105,6 @@ tasks, following the guide. Document order below is the work order.
      documented in a runbook.
   4. Datenschutzerklärung updated: what is stored, purpose, legal basis, retention.
 
-### P2-02: OpenTelemetry flag for the server (deferred from V-18)
-- [ ] Done
-- **Owner:** devops
-- **Why:** V-18 asked for an OpenTelemetry flag. The owner deferred it on 2026-12-27: Phase 1 has no
-  server module that benefits (one static site, one contact Server Action), and `@vercel/otel` 2.3.0
-  needs OpenTelemetry packages pinned to older majors (the latest `sdk-logs`, `resources` and
-  `instrumentation` are outside its peer ranges). **The owner wants this not forgotten.**
-- **Acceptance criteria:**
-  1. Re-check whether `@vercel/otel` (or `@opentelemetry/sdk-node`) now supports current OpenTelemetry
-     versions; if not, decide again with the owner.
-  2. `instrumentation.ts` registers tracing only when an env flag (e.g. `OTEL_ENABLED=true`) and
-     `OTEL_EXPORTER_OTLP_ENDPOINT` are set; off by default; env validated with zod.
-  3. No visitor data in spans (no request bodies, no form fields, no IPs); test and ADR note.
-  4. Documented in `.env.example` and the deploy runbook; Datenschutzerklärung checked.
-- **Trigger:** the first real backend feature (see P2-01), or earlier if the owner asks.
-
 ---
 
 ## Open questions and assumptions (owner decisions)
