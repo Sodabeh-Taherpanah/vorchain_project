@@ -125,11 +125,12 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Evidence: `pnpm check:architecture` (scripts/check-architecture.mjs, CI Lint job) reads every package.json and non-test source and fails on a forbidden internal dependency, on the engine importing React/Next/Node/HTTP/AI SDKs/any @vorchain package, on `@vorchain/llm` outside `apps/web/src/ai/gateway.ts`, and on a workspace missing from the allow-list. `scripts/architecture.test.mjs` (9 tests, run by `pnpm test:scripts`) covers each rule and the real tree. Manual mutation: `import 'react'` and `import '@vorchain/ui'` added to packages/engine/src/analyse.ts made the check exit 1 with 3 messages (reverted). docs/architecture/business-alignment.md (promise, rule, check, test table; graph; limits; trade-offs).
 
 ## V-18 Server-side hardening (only for server modules that exist)
-- Status: doing (partial)
+- Status: done, OpenTelemetry flag DEFERRED to Phase 2 by the owner on 2026-12-27 (tracked as P2-02 in docs/backlog.md, do not forget)
 - Depends on: V-08
 - Acceptance: health/readiness, timeouts, structured logs, OpenTelemetry flag, k6 result recorded
 - Evidence (partial): `GET /api/health` (apps/web/src/app/api/health/route.ts; route.test.ts; checked live with `next dev`: 200 `{"status":"ok"}`), Docker HEALTHCHECK now calls it, `lib/log.ts` JSON-line logger (log.test.ts). `pnpm lint`, `typecheck`, `test` green.
-- Still open: k6 result (script `perf/health.k6.js` written, k6 not installed here, run it and record p95), OpenTelemetry flag (no OTel dependency added; needs a decision), request timeouts (no server calls exist to time out), logger has no caller yet.
+- Evidence (added 2026-12-26): k6 v2.4.0 (official binary, sha256 checked) against `next start` of the production build, `perf/health.k6.js`, 20 VUs for 30 s: 55,537 requests (1,851 req/s), p95 18.03 ms (threshold < 200 ms), avg 10.74 ms, max 227 ms, 0.00% failed. Timeouts: the only outbound call (Brevo mail) aborts after 10 s with `AbortSignal.timeout` (`transport.test.ts`), and Server Action bodies are capped at 32 KB (`next.config.ts`, e2e `contact.spec.ts` "a request body far above the form limit is refused"). The logger now has callers (`contact_submit_ok` / `contact_submit_failed`, code only, no visitor data).
+- Deferred (owner decision 2026-12-27): OpenTelemetry flag. The latest OpenTelemetry packages do not satisfy the peer ranges of `@vercel/otel` 2.3.0, so a real flag needs about eight packages pinned to older majors, and the site has no server module that benefits yet. Picked up as P2-02 when a real backend feature exists.
 
 ## V-11 Optional Java module (Spring AI)
 - Status: todo

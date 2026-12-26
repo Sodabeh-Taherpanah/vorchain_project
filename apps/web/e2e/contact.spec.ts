@@ -79,6 +79,21 @@ for (const [locale, { path, t }] of Object.entries(PAGES)) {
   });
 }
 
+test('a request body far above the form limit is refused and the server keeps serving', async ({
+  page,
+  request,
+}) => {
+  await page.goto(PAGES.de.path);
+  await fillValid(page, de.contact.fields);
+  // The textarea caps typing at 4000 characters, but a script can bypass that; the server must not.
+  await page.getByLabel(de.contact.fields.message).evaluate((area: HTMLTextAreaElement) => {
+    area.value = 'x'.repeat(60_000);
+  });
+  await page.getByRole('button', { name: de.contact.submit }).click();
+  await expect(page.getByRole('status')).toHaveCount(0);
+  expect((await request.get('/api/health')).status()).toBe(200);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
