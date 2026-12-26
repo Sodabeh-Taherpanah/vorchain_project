@@ -386,10 +386,135 @@
     "title": "Contact"
   },
   "legalNotice": {
-    "title": "Legal notice"
+    "title": "Legal notice",
+    "draftNotice": "Draft: the marked TODO(owner: …) fields are filled in by the operator before this page is published.",
+    "tocLabel": "On this page",
+    "sections": [
+      {
+        "id": "provider",
+        "heading": "Provider (§ 5 DDG)",
+        "paragraphs": [
+          "TODO(owner: Full name or company incl. legal form)",
+          "TODO(owner: Street and number), TODO(owner: Postcode and city), Germany"
+        ]
+      },
+      {
+        "id": "contact",
+        "heading": "Contact",
+        "paragraphs": ["Email: TODO(owner: Email address)", "Phone: TODO(owner: Phone number)"]
+      },
+      {
+        "id": "representation",
+        "heading": "Representation and register",
+        "paragraphs": [
+          "Authorised representative: TODO(owner: Name, if a company)",
+          "Register court and number: TODO(owner: if registered, otherwise remove this section)"
+        ]
+      },
+      {
+        "id": "vat",
+        "heading": "VAT ID",
+        "paragraphs": [
+          "VAT identification number (§ 27a UStG): TODO(owner: VAT ID if any, otherwise remove this section)"
+        ]
+      },
+      {
+        "id": "responsible",
+        "heading": "Responsible for content",
+        "paragraphs": ["Responsible under § 18 (2) MStV: TODO(owner: Name and address)"]
+      },
+      {
+        "id": "liability",
+        "heading": "Liability for content and links",
+        "paragraphs": [
+          "We compile the content of this site with care. The operators of linked external sites are solely responsible for them. If we are notified of a legal violation, we remove the affected content promptly."
+        ]
+      },
+      {
+        "id": "disputes",
+        "heading": "Consumer dispute resolution",
+        "paragraphs": [
+          "We are TODO(owner: willing / not willing) and not obliged to take part in dispute resolution before a consumer arbitration board."
+        ]
+      }
+    ]
   },
   "privacy": {
-    "title": "Privacy policy"
+    "title": "Privacy policy",
+    "draftNotice": "Draft: this text is a template and must be reviewed by the operator or legal counsel. Fields marked TODO(owner: …) are still to be filled in.",
+    "tocLabel": "On this page",
+    "sections": [
+      {
+        "id": "controller",
+        "heading": "1. Controller",
+        "paragraphs": [
+          "TODO(owner: Name and address as in the legal notice)",
+          "Email: TODO(owner: Email address)"
+        ]
+      },
+      {
+        "id": "demo",
+        "heading": "2. Browser demo: your files are not transmitted",
+        "paragraphs": [
+          "Files you select in the demo (CSV or Excel) are processed only in your browser. They are not uploaded, not stored and not sent to analytics services. When you close the tab, the data is gone.",
+          "An optional AI feature runs only after you explicitly switch it on; without that, nothing is transmitted."
+        ]
+      },
+      {
+        "id": "hosting",
+        "heading": "3. Hosting and server log files",
+        "paragraphs": [
+          "This website is operated by Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, in data centres in Germany. A data processing agreement (Art. 28 GDPR) is in place.",
+          "When you visit, technically necessary data is processed (IP address, time, page requested, browser type). The legal basis is Art. 6(1)(f) GDPR (secure and stable operation).",
+          "Log retention: TODO(owner: e.g. 7 days)"
+        ]
+      },
+      {
+        "id": "contact-form",
+        "heading": "4. Contact form",
+        "paragraphs": [
+          "If you write to us through the contact form, we process your name, email address and message to answer your request. The legal basis is Art. 6(1)(b) GDPR (pre-contractual steps) or (f) (legitimate interest in answering enquiries).",
+          "To send the message we use the email service Brevo (Sendinblue GmbH, Köpenicker Straße 126, 10179 Berlin) as a processor.",
+          "Retention: TODO(owner: e.g. until the request is resolved, then statutory retention periods)"
+        ]
+      },
+      {
+        "id": "analytics",
+        "heading": "5. Audience measurement",
+        "paragraphs": [
+          "We use Plausible Analytics (EU-hosted) without cookies and without personal profiles. Only a few events are counted (for example demo started). Content or files from the demo are never recorded. The legal basis is Art. 6(1)(f) GDPR.",
+          "Note: TODO(owner: Confirm provider and hosting when P1-26 ships)"
+        ]
+      },
+      {
+        "id": "cookies",
+        "heading": "6. Cookies and local storage",
+        "paragraphs": [
+          "We set no cookies that require consent. Your light or dark colour scheme choice is stored locally by your browser and is not sent to us."
+        ]
+      },
+      {
+        "id": "rights",
+        "heading": "7. Your rights",
+        "paragraphs": [
+          "You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20) and to object (Art. 21 GDPR). You can withdraw any consent at any time with effect for the future. Contact us at the email address above."
+        ]
+      },
+      {
+        "id": "authority",
+        "heading": "8. Right to lodge a complaint",
+        "paragraphs": [
+          "You may complain to a data protection supervisory authority. The competent one is: TODO(owner: Authority of the operator’s federal state)"
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "9. Changes",
+        "paragraphs": [
+          "As of: TODO(owner: Date). We update this policy when our services or the law change."
+        ]
+      }
+    ]
   },
   "stub": {
     "comingSoon": "This page is a work in progress and will follow soon."

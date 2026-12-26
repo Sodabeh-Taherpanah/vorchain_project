@@ -954,7 +954,7 @@ tasks, following the guide. Document order below is the work order.
 ---
 
 ## P1-24: Legal pages: Impressum and Datenschutz (owner placeholders)
-- [ ] Done
+- [x] Done
 - **Owner:** builder
 - **Why:** legally required in Germany (§ 5 DDG, GDPR Art. 13); buyers check them for trust.
 - **Acceptance criteria:**
@@ -975,6 +975,9 @@ tasks, following the guide. Document order below is the work order.
 - **Packages:** `apps/web`
 - **Branch:** `feat/legal-pages`
 - **Commits:** `feat(web): add impressum and privacy pages with owner placeholders`
+
+- **Evidence:** unit `components/legal/legal-document.test.tsx` (one `h1`, every TOC link targets an `h2`, placeholders rendered as `<mark>`, draft notice, same sections in `de` and `en`, Hetzner/Brevo/Plausible named), `app/[locale]/pages.test.tsx` (one `h1` per locale), `scripts/check-todo-owner.test.mjs` (finder, warn vs strict exit code); `pnpm check:todo-owner` lists 38 open placeholders (warning only). e2e (Chromium, 105/105): `a11y.spec.ts` axe on `/de/impressum`, `/de/datenschutz`, `/en/legal-notice`, `/en/privacy` in light and dark and at 360 px, plus `i18n-routing`, `layout`, `seo` specs. `pnpm lint`, `typecheck`, `test` (441) green.
+- **Deviations from backlog:** (1) Criterion 3: the footer already links both pages; the link from the contact form consent label moves to P1-25 because the form does not exist yet. (2) `check:todo-owner` scans the message catalogs only (where all owner text lives) and takes `--strict` for the P1-28 gate. (3) Placeholder format is `TODO(owner: <field>)`, shown highlighted on the page.
 
 ---
 
