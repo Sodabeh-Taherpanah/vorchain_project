@@ -383,7 +383,36 @@
     }
   },
   "contact": {
-    "title": "Contact"
+    "title": "Contact",
+    "intro": "Tell us briefly about your situation. We will reply with a proposal for your shortage check.",
+    "requiredHint": "All fields except role are required.",
+    "fields": {
+      "name": "Name",
+      "company": "Company",
+      "role": "Role (optional)",
+      "email": "Email",
+      "message": "Your message",
+      "messageHint": "At least 10 characters. Please do not send confidential supply data.",
+      "website": "Please leave empty"
+    },
+    "consent": "I have read the <link>privacy policy</link> and agree that my details are processed to handle my request.",
+    "submit": "Send request",
+    "sending": "Sending …",
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooLong": "This text is too long.",
+      "tooShort": "Please write at least 10 characters.",
+      "invalidEmail": "Please enter a valid email address, e.g. name@company.com.",
+      "consentRequired": "Please agree to the processing of your details."
+    },
+    "status": {
+      "errorTitle": "Your request was not sent",
+      "tooFast": "That was very quick. Please check your details and send again.",
+      "rateLimited": "Too many requests came from your connection. Please try again in an hour.",
+      "sendFailed": "Sending did not work. Please try again later.",
+      "successTitle": "Thank you, we received your request",
+      "successBody": "We usually reply within two working days."
+    }
   },
   "legalNotice": {
     "title": "Legal notice",

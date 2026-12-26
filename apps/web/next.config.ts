@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { readMailEnv } from './src/lib/contact/env';
 import { securityHeaders } from './src/lib/security-headers';
 
 // Registers `src/i18n/request.ts` as the next-intl request config (ADR-0004).
@@ -31,4 +33,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+// A broken mail setup (e.g. MAIL_TRANSPORT=brevo without a key) must fail the production build, not
+// a visitor's request (P1-25). Unset values fall back to the console transport.
+function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD) readMailEnv(process.env);
+  return withNextIntl(nextConfig);
+}
+
+export default config;

@@ -982,7 +982,7 @@ tasks, following the guide. Document order below is the work order.
 ---
 
 ## P1-25: Contact form: Server Action, validation, spam protection, mail transport
-- [ ] Done
+- [x] Done
 - **Owner:** builder
 - **Why:** converts interest into an "Engpass-Check" request (spec §3, ADR-0007).
 - **Acceptance criteria:**
@@ -1005,6 +1005,9 @@ tasks, following the guide. Document order below is the work order.
 - **Commits:**
   - `feat(web): add contact form with shared validation`
   - `feat(web): deliver contact requests via mail transport`
+
+- **Evidence:** unit (`lib/contact/`): `schema.test.ts` (every field rule and error code), `submit.test.ts` (success, honeypot, fill time, header injection, rate limit, transport failure logs a code only), `rate-limit.test.ts`, `transport.test.ts` (Brevo request shape with mocked `fetch`, no response body in errors, console logs size only), `env.test.ts` (brevo needs key and addresses); component `contact-form.test.tsx` (labels, honeypot hidden, `aria-describedby` errors, first-error focus, alert, success). e2e `contact.spec.ts` (Chromium, `MAIL_TRANSPORT=memory`): success, localized invalid-email error with focus, missing consent, axe clean in the error state, JavaScript-off submission, in both locales. Full Chromium e2e 177/177, `pnpm lint`, `typecheck`, `test` green. `MAIL_TRANSPORT=brevo next build` without a key fails with a ZodError; the default build passes.
+- **Deviations from backlog:** (1) Commits: validation, limiter and transports are one commit and the form, action and page another, because the action needs both halves. (2) The page is static, so the fill-time check uses a browser-set timestamp; without JavaScript there is none and the check is skipped (honeypot and rate limit still apply). (3) Validation runs before the fill-time check, so a quick click on an empty form shows field errors. (4) The form uses `noValidate` so the site's localized errors replace the browser's. (5) Unset `MAIL_TRANSPORT` means `console` (sends nothing), not a build failure; only a broken `brevo` setup fails the build. (6) The rate limit is in memory (one container, ADR-0006); the client IP comes from `x-forwarded-for` and is hashed, never logged. (7) The privacy page names Brevo as the processor (P1-24 text).
 
 ---
 

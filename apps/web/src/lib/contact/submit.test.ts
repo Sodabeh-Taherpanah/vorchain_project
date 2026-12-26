@@ -58,6 +58,12 @@ describe('submitContact', () => {
     expect(transport.sent).toHaveLength(0);
   });
 
+  it('shows field errors, not "too fast", for a quick click on an invalid form', async () => {
+    const { deps } = setup();
+    const state = await submitContact(formOf({ startedAt: String(NOW - 100) }), deps);
+    expect(state).toMatchObject({ status: 'error', fieldErrors: { name: 'required' } });
+  });
+
   it('accepts a form filled slowly enough, and one without a timestamp (no JavaScript)', async () => {
     const slow = setup();
     const slowState = await submitContact(

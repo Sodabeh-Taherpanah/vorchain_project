@@ -42,7 +42,8 @@ function tooFast(form: FormData, now: number): boolean {
 
 /**
  * Core of the contact Server Action, free of Next.js so it is unit-testable. Order matters:
- * honeypot, fill time, validation, rate limit, then send. A filled honeypot answers "success" so a
+ * honeypot, validation, fill time, rate limit, then send. Validation comes before the timing check
+ * so a quick click on an empty form shows the field errors, not a confusing "too fast". A filled honeypot answers "success" so a
  * bot gets no signal to adapt to.
  */
 export async function submitContact(form: FormData, deps: SubmitDeps): Promise<ContactState> {
@@ -54,14 +55,14 @@ export async function submitContact(form: FormData, deps: SubmitDeps): Promise<C
     deps.log('contact_submit_failed', 'honeypot');
     return { status: 'success' };
   }
-  if (tooFast(form, now)) {
-    deps.log('contact_submit_failed', 'too_fast');
-    return { status: 'error', formError: 'tooFast', values };
-  }
   const parsed = parseContactForm(form);
   if (!parsed.ok) {
     deps.log('contact_submit_failed', 'invalid');
     return { status: 'error', fieldErrors: parsed.errors, values };
+  }
+  if (tooFast(form, now)) {
+    deps.log('contact_submit_failed', 'too_fast');
+    return { status: 'error', formError: 'tooFast', values };
   }
   if (!deps.allow(now)) {
     deps.log('contact_submit_failed', 'rate_limited');
