@@ -383,7 +383,36 @@
     }
   },
   "contact": {
-    "title": "Kontakt"
+    "title": "Kontakt",
+    "intro": "Beschreiben Sie kurz Ihre Situation. Wir melden uns mit einem Vorschlag für Ihren Engpass-Check.",
+    "requiredHint": "Alle Felder außer der Funktion sind Pflichtfelder.",
+    "fields": {
+      "name": "Name",
+      "company": "Unternehmen",
+      "role": "Funktion (optional)",
+      "email": "E-Mail",
+      "message": "Ihre Nachricht",
+      "messageHint": "Mindestens 10 Zeichen. Bitte senden Sie keine vertraulichen Lieferdaten.",
+      "website": "Bitte leer lassen"
+    },
+    "consent": "Ich habe die <link>Datenschutzerklärung</link> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden.",
+    "submit": "Anfrage senden",
+    "sending": "Wird gesendet …",
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "tooLong": "Dieser Text ist zu lang.",
+      "tooShort": "Bitte schreiben Sie mindestens 10 Zeichen.",
+      "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@firma.de.",
+      "consentRequired": "Bitte stimmen Sie der Verarbeitung Ihrer Angaben zu."
+    },
+    "status": {
+      "errorTitle": "Die Anfrage wurde nicht gesendet",
+      "tooFast": "Das ging sehr schnell. Bitte prüfen Sie Ihre Angaben und senden Sie erneut.",
+      "rateLimited": "Von Ihrem Anschluss kamen zu viele Anfragen. Bitte versuchen Sie es in einer Stunde erneut.",
+      "sendFailed": "Das Senden hat nicht geklappt. Bitte versuchen Sie es später erneut.",
+      "successTitle": "Danke, Ihre Anfrage ist da",
+      "successBody": "Wir melden uns in der Regel innerhalb von zwei Werktagen bei Ihnen."
+    }
   },
   "legalNotice": {
     "title": "Impressum",

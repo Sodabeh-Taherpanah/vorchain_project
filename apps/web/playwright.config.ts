@@ -35,6 +35,8 @@ export default defineConfig({
   webServer: {
     command: `next start --hostname ${HOSTNAME} --port ${String(PORT)}`,
     url: BASE_URL,
+    // The memory transport keeps contact mails in RAM, so e2e runs never send real email (P1-25).
+    env: { MAIL_TRANSPORT: 'memory' },
     reuseExistingServer: !isCI,
     timeout: 60_000,
   },
