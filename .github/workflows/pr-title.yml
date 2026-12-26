@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # Lets the job fix a title that cannot pass (forks get a read-only token and just fail).
+  pull-requests: write
 
 # A newer run for the same PR (e.g. a second title edit) supersedes the older one.
 concurrency:
@@ -32,9 +34,13 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           turbo-cache-key: pr-title
-      # The squash-merge commit uses the PR title (ADR-0009). Passed via env, never inlined,
-      # so a crafted title cannot inject shell commands.
-      - name: Lint PR title with commitlint
+      # An invalid title is repaired from the first commit (scripts/ci-pr-title.sh), because GitHub
+      # builds the default title from the branch name and that can never pass. Values go through
+      # env, never inline, so a crafted title cannot inject shell commands.
+      - name: Check the PR title, repairing it if needed
         env:
+          GH_TOKEN: ${{ github.token }}
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint --verbose
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: ./scripts/ci-pr-title.sh
