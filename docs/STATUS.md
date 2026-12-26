@@ -41,7 +41,7 @@ was not re-run in this audit; CI runs it on three browsers.
 - One engine test (`compare.test.ts`, property test) exceeded Vitest's 5 s default when all packages ran coverage in parallel (failed in 2 of 2 full runs; passes alone in under 1 s). Gave that test a 30 s timeout. Not a logic bug.
 
 ## CI coverage (A4)
-`ci.yml` runs on every PR and on main: format + lint, PR-title commitlint, typecheck, `pnpm coverage` (includes the Python parity test and the coverage gates), sample-data check, benchmarks, build, e2e (Chromium, Firefox, WebKit), gitleaks, `pnpm audit` (non-blocking), plus CodeQL and release-please workflows. There is no separate "parity" job; parity is a test inside the engine suite.
+`ci.yml` runs on every PR and on main: format + lint, typecheck, `pnpm coverage` (includes the Python parity test and the coverage gates), sample-data check, benchmarks, build, e2e (Chromium, Firefox, WebKit), gitleaks, `pnpm audit` (non-blocking), plus CodeQL, release-please and a separate `pr-title.yml` (PR-title commitlint, re-runs on title edits) workflows. There is no separate "parity" job; parity is a test inside the engine suite.
 
 ## Contributors (A5d)
 Commit authors: 51 commits by the owner (two git identities, same email) and 1 by `dependabot[bot]`. No outside human contributor. Open PRs: #48 release-please (owner, release 0.8.0), #59 and #60 Dependabot dependency bumps (not merged by this audit).
