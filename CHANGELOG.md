@@ -1,5 +1,39 @@
 # Changelog
 
+## [0.9.0](https://github.com/Sodabeh-Taherpanah/vorchain_project/compare/v0.8.0...v0.9.0) (2026-12-26)
+
+
+### Features
+
+* **parsers:** report byte progress while loading sources ([33dc18b](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/33dc18b7038353ddb4c361e9c9a3dd8df109278c))
+* **seo:** add json-ld structured data and open graph images ([d2fc18c](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/d2fc18c5f8c3756d405926fc0ccf4af445ef58c3))
+* **seo:** add localized metadata, canonical, hreflang, sitemap and robots ([ce83a29](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/ce83a29fc85be26d560be9c1f660303b88385fe5))
+* **seo:** add localized metadata, hreflang, sitemap and JSON-LD ([88068c4](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/88068c4f83fd95475b8e644c07e0bb7c9eff4199))
+* **web:** add health route, structured logger and k6 smoke script ([20a9e1b](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/20a9e1b0b191e87dfd385474ed7d7c7987d8764f))
+* **web:** add health route, structured logger and k6 smoke script ([a2eac8e](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/a2eac8ec3ac7acab06db38cf49332d8c8a6529ea))
+* **web:** add hidden-risk chart rendered from engine output ([3e22f08](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/3e22f08072fe87debeee1c82985218540f97a9e3))
+* **web:** add hidden-risk chart rendered from engine output ([c9a8c0b](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/c9a8c0bf051c5f089c93b182e3f2beaa2e799ddd))
+* **web:** add impressum and privacy pages with owner placeholders ([27fbd93](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/27fbd93c5b28860cb37a6c95a60a03f9491775fa))
+* **web:** add impressum and privacy pages with owner placeholders ([52ee839](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/52ee839aad2b5b7fcfbd50b41130f31be983cd09))
+* **web:** page the exception table so large results stay responsive ([bd9bab8](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/bd9bab8bff695e70d60d1ae503e2ee79527dc320))
+* **web:** read files in chunks in the worker with progress and cancel ([b444fcf](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/b444fcf8b39994a8595538aa0fbcec1842a019df))
+* **web:** stream large files in the worker with progress, cancel and paging ([0fb5d72](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/0fb5d72dcdb0c300dda5425e780c0cbb6ad88571))
+
+
+### Bug Fixes
+
+* **deps:** adapt fast-check tests to v5 named exports and unified property ([c72b145](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/c72b145c599872eb5c3bb25595cdfed2c6808b3d))
+* **deps:** bump pnpm, papaparse and es-toolkit to patched versions ([7aaba83](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/7aaba83ec3ed546a27df37a743e827c70718c5b7))
+* **deps:** override cross-spawn to the patched version for Windows injection advisories ([8424e2e](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/8424e2e3e2ffdb3b198aca4df175ed3445850621))
+* **engine:** mark fc.assert calls with void for no-floating-promises ([c9ced8e](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/c9ced8e3911c48a2981fd59c111ed983431d004c))
+* **parsers:** await fc.assert in property tests for fast-check 5 ([9f5fe3f](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/9f5fe3fb91513a76bea9217736c34778670887d4))
+* **parsers:** await fc.assert in property tests for fast-check 5 ([1fc346d](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/1fc346db7a24f5af9158b5e9741b1864cb014e9c))
+* **seo:** anchor title regex and run Lighthouse against a production-flagged build ([2a1878c](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/2a1878c4cb880037cd62800a308c267f0169210d))
+* **web:** drop upgrade-insecure-requests from the CSP ([3a37b53](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/3a37b53bfef4c50a385adb69e1c5803eb19b8aef))
+* **web:** drop upgrade-insecure-requests from the CSP ([5f4ddb7](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/5f4ddb7051bde3f6cb0d16a41ff51419b438e967))
+* **web:** pin Playwright 1.63 and axe 4.13 to stop Firefox page crashes ([103c18b](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/103c18b899f64e777db13752ca3cd584ef433ea7))
+* **web:** pin Playwright 1.63 and axe 4.13 to stop Firefox page crashes ([93681fc](https://github.com/Sodabeh-Taherpanah/vorchain_project/commit/93681fc94cb2622a1b23fce9cbe737422b20668e))
+
 ## [0.8.0](https://github.com/Sodabeh-Taherpanah/vorchain_project/compare/v0.7.0...v0.8.0) (2026-11-11)
 
 
