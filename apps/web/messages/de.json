@@ -386,10 +386,135 @@
     "title": "Kontakt"
   },
   "legalNotice": {
-    "title": "Impressum"
+    "title": "Impressum",
+    "draftNotice": "Entwurf: Die markierten Felder TODO(owner: …) werden vom Betreiber ausgefüllt, bevor die Seite veröffentlicht wird.",
+    "tocLabel": "Inhalt dieser Seite",
+    "sections": [
+      {
+        "id": "anbieter",
+        "heading": "Angaben gemäß § 5 DDG",
+        "paragraphs": [
+          "TODO(owner: Vollständiger Name bzw. Firma inkl. Rechtsform)",
+          "TODO(owner: Straße und Hausnummer), TODO(owner: PLZ und Ort), Deutschland"
+        ]
+      },
+      {
+        "id": "kontakt",
+        "heading": "Kontakt",
+        "paragraphs": ["E-Mail: TODO(owner: E-Mail-Adresse)", "Telefon: TODO(owner: Telefonnummer)"]
+      },
+      {
+        "id": "vertretung",
+        "heading": "Vertretung und Register",
+        "paragraphs": [
+          "Vertretungsberechtigte Person: TODO(owner: Name, falls Gesellschaft)",
+          "Registergericht und Registernummer: TODO(owner: falls eingetragen, sonst Abschnitt streichen)"
+        ]
+      },
+      {
+        "id": "umsatzsteuer",
+        "heading": "Umsatzsteuer-ID",
+        "paragraphs": [
+          "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: TODO(owner: USt-IdNr., falls vorhanden, sonst Abschnitt streichen)"
+        ]
+      },
+      {
+        "id": "verantwortlich",
+        "heading": "Verantwortlich für den Inhalt",
+        "paragraphs": ["Verantwortlich nach § 18 Abs. 2 MStV: TODO(owner: Name und Anschrift)"]
+      },
+      {
+        "id": "haftung",
+        "heading": "Haftung für Inhalte und Links",
+        "paragraphs": [
+          "Wir erstellen die Inhalte dieser Seite mit Sorgfalt. Für Verlinkungen auf externe Seiten sind allein deren Betreiber verantwortlich. Bei Hinweisen auf Rechtsverletzungen entfernen wir die betroffenen Inhalte umgehend."
+        ]
+      },
+      {
+        "id": "streitbeilegung",
+        "heading": "Verbraucherstreitbeilegung",
+        "paragraphs": [
+          "Wir sind TODO(owner: bereit / nicht bereit) und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+        ]
+      }
+    ]
   },
   "privacy": {
-    "title": "Datenschutzerklärung"
+    "title": "Datenschutzerklärung",
+    "draftNotice": "Entwurf: Dieser Text ist eine Vorlage und muss vom Betreiber bzw. einer Rechtsberatung geprüft werden. Felder TODO(owner: …) sind noch auszufüllen.",
+    "tocLabel": "Inhalt dieser Seite",
+    "sections": [
+      {
+        "id": "verantwortlicher",
+        "heading": "1. Verantwortlicher",
+        "paragraphs": [
+          "TODO(owner: Name und Anschrift wie im Impressum)",
+          "E-Mail: TODO(owner: E-Mail-Adresse)"
+        ]
+      },
+      {
+        "id": "demo",
+        "heading": "2. Browser-Demo: keine Übermittlung Ihrer Dateien",
+        "paragraphs": [
+          "Dateien, die Sie in der Demo auswählen (CSV oder Excel), werden ausschließlich in Ihrem Browser verarbeitet. Sie werden nicht hochgeladen, nicht gespeichert und nicht an Analysedienste gesendet. Schließen Sie den Tab, sind die Daten verschwunden.",
+          "Optional kann Sie eine KI-Funktion erreichen, die nur nach Ihrer ausdrücklichen Aktivierung läuft; ohne Aktivierung findet keine Übertragung statt."
+        ]
+      },
+      {
+        "id": "hosting",
+        "heading": "3. Hosting und Server-Logfiles",
+        "paragraphs": [
+          "Diese Website wird bei der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, in Rechenzentren in Deutschland betrieben. Mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag (Art. 28 DSGVO).",
+          "Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browsertyp). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb).",
+          "Speicherdauer der Logfiles: TODO(owner: z. B. 7 Tage)"
+        ]
+      },
+      {
+        "id": "kontaktformular",
+        "heading": "4. Kontaktformular",
+        "paragraphs": [
+          "Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f (berechtigtes Interesse an der Beantwortung von Anfragen).",
+          "Für den Versand der Nachricht nutzen wir den E-Mail-Dienst Brevo (Sendinblue GmbH, Köpenicker Straße 126, 10179 Berlin) als Auftragsverarbeiter.",
+          "Speicherdauer: TODO(owner: z. B. bis zur Erledigung der Anfrage, danach gesetzliche Aufbewahrungsfristen)"
+        ]
+      },
+      {
+        "id": "analyse",
+        "heading": "5. Reichweitenmessung",
+        "paragraphs": [
+          "Wir nutzen Plausible Analytics (EU-gehostet) ohne Cookies und ohne personenbezogene Profile. Es werden nur wenige Ereignisse gezählt (z. B. Demo gestartet). Inhalte oder Dateien aus der Demo werden nie erfasst. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.",
+          "Hinweis: TODO(owner: Anbieter und Hosting bei Einführung von P1-26 bestätigen)"
+        ]
+      },
+      {
+        "id": "cookies",
+        "heading": "6. Cookies und lokaler Speicher",
+        "paragraphs": [
+          "Wir setzen keine Cookies, die eine Einwilligung erfordern. Ihre Auswahl für das helle oder dunkle Farbschema speichert Ihr Browser lokal; sie wird nicht an uns übertragen."
+        ]
+      },
+      {
+        "id": "rechte",
+        "heading": "7. Ihre Rechte",
+        "paragraphs": [
+          "Sie haben das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO). Erteilte Einwilligungen können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Wenden Sie sich dafür an die oben genannte E-Mail-Adresse."
+        ]
+      },
+      {
+        "id": "aufsicht",
+        "heading": "8. Beschwerderecht bei der Aufsichtsbehörde",
+        "paragraphs": [
+          "Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Zuständig ist: TODO(owner: Aufsichtsbehörde des Bundeslands des Betreibers)"
+        ]
+      },
+      {
+        "id": "aenderungen",
+        "heading": "9. Änderungen",
+        "paragraphs": [
+          "Stand: TODO(owner: Datum). Wir passen diese Erklärung an, wenn sich unsere Dienste oder die Rechtslage ändern."
+        ]
+      }
+    ]
   },
   "stub": {
     "comingSoon": "Diese Seite ist in Arbeit und folgt in Kürze."
