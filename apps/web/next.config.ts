@@ -27,6 +27,9 @@ const nextConfig: NextConfig = {
   // CLAUDE.md into apps/web.
   agentRules: false,
   experimental: {
+    // The contact form is the only Server Action: its fields total well under 20 KB, so cap the
+    // request body far below Next's 1 MB default (V-18 hardening).
+    serverActions: { bodySizeLimit: '32kb' },
     // `src/app/global-not-found.tsx` answers URLs outside any locale (e.g. `/missing.png`) with a
     // branded 404, because the root layout lives in `[locale]` (ADR-0004).
     globalNotFound: true,

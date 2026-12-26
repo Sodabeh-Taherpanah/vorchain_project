@@ -129,7 +129,8 @@ Status: todo | doing | blocked | done. "done" needs evidence.
 - Depends on: V-08
 - Acceptance: health/readiness, timeouts, structured logs, OpenTelemetry flag, k6 result recorded
 - Evidence (partial): `GET /api/health` (apps/web/src/app/api/health/route.ts; route.test.ts; checked live with `next dev`: 200 `{"status":"ok"}`), Docker HEALTHCHECK now calls it, `lib/log.ts` JSON-line logger (log.test.ts). `pnpm lint`, `typecheck`, `test` green.
-- Still open: k6 result (script `perf/health.k6.js` written, k6 not installed here, run it and record p95), OpenTelemetry flag (no OTel dependency added; needs a decision), request timeouts (no server calls exist to time out), logger has no caller yet.
+- Evidence (added 2026-12-26): k6 v2.4.0 (official binary, sha256 checked) against `next start` of the production build, `perf/health.k6.js`, 20 VUs for 30 s: 55,537 requests (1,851 req/s), p95 18.03 ms (threshold < 200 ms), avg 10.74 ms, max 227 ms, 0.00% failed. Timeouts: the only outbound call (Brevo mail) aborts after 10 s with `AbortSignal.timeout` (`transport.test.ts`), and Server Action bodies are capped at 32 KB (`next.config.ts`, e2e `contact.spec.ts` "a request body far above the form limit is refused"). The logger now has callers (`contact_submit_ok` / `contact_submit_failed`, code only, no visitor data).
+- Still open: OpenTelemetry flag. Needs a decision: the latest OpenTelemetry packages do not satisfy the peer ranges of `@vercel/otel` 2.3.0 (sdk-logs, resources, instrumentation), so a real flag means pinning about eight packages to older majors. Options: pin and add, or defer to Phase 2 when a real server module exists.
 
 ## V-11 Optional Java module (Spring AI)
 - Status: todo
