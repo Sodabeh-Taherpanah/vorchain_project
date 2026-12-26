@@ -73,9 +73,9 @@ describe('parseNumber', () => {
     .tuple(fc.integer({ min: -1e12, max: 1e12 }), fc.integer({ min: 0, max: 999 }))
     .map(([whole, fraction]) => ({ whole, digits: String(fraction).padStart(3, '0') }));
 
-  it('round-trips numbers formatted in German style', () => {
+  it('round-trips numbers formatted in German style', async () => {
     const grouping = new Intl.NumberFormat('de-DE', { useGrouping: true });
-    fc.assert(
+    await fc.assert(
       fc.property(decimal, ({ whole, digits }) => {
         const german = `${grouping.format(whole)},${digits}`;
         expect(numberOf(german)).toBe(Number(`${String(whole)}.${digits}`));
@@ -83,9 +83,9 @@ describe('parseNumber', () => {
     );
   });
 
-  it('round-trips numbers formatted in English style', () => {
+  it('round-trips numbers formatted in English style', async () => {
     const grouping = new Intl.NumberFormat('en-US', { useGrouping: true });
-    fc.assert(
+    await fc.assert(
       fc.property(decimal, ({ whole, digits }) => {
         const english = `${grouping.format(whole)}.${digits}`;
         expect(numberOf(english)).toBe(Number(`${String(whole)}.${digits}`));
@@ -145,8 +145,8 @@ describe('parseDate', () => {
     .integer({ min: 0, max: 3_652_058 }) // 0001-01-01 .. 9999-12-31
     .map((offset) => addDays('0001-01-01' as IsoDate, offset));
 
-  it('round-trips any IsoDate formatted as DD.MM.YYYY', () => {
-    fc.assert(
+  it('round-trips any IsoDate formatted as DD.MM.YYYY', async () => {
+    await fc.assert(
       fc.property(isoDate, (date) => {
         const [year, month, day] = date.split('-');
         expect(dateOf(`${day ?? ''}.${month ?? ''}.${year ?? ''}`)).toBe(date);
@@ -154,7 +154,7 @@ describe('parseDate', () => {
     );
   });
 
-  it('rejects days past the end of the month', () => {
+  it('rejects days past the end of the month', async () => {
     const pastMonthEnd = fc
       .record({
         year: fc.integer({ min: 1, max: 9999 }),
@@ -168,7 +168,7 @@ describe('parseDate', () => {
         return { year, month, day: monthEnd + extra };
       })
       .filter(({ day }) => day <= 31);
-    fc.assert(
+    await fc.assert(
       fc.property(pastMonthEnd, ({ year, month, day }) => {
         const text = `${String(day)}.${String(month).padStart(2, '0')}.${String(year).padStart(4, '0')}`;
         expect(dateOf(text)).toEqual({ code: 'INVALID_DATE', params: { value: text } });
@@ -204,8 +204,8 @@ describe('dateFromSerial', () => {
     expect(dateFromSerial(serial, system)).toBeNull();
   });
 
-  it('keeps the two date systems 1462 days apart', () => {
-    fc.assert(
+  it('keeps the two date systems 1462 days apart', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 61 + 1462, max: 2_958_465 }), (serial) => {
         expect(dateFromSerial(serial - 1462, 1904)).toBe(dateFromSerial(serial, 1900));
       }),
