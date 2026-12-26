@@ -8,17 +8,23 @@ production deploys to Hetzner + Coolify, preview deployments and the GHCR image 
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `.github/workflows/ci.yml` | every PR, push to `main` | `lint`, `pr-title`, `typecheck`, `test`, `build`, `e2e`, `perf`, `lighthouse`, `secrets`, `audit` |
+| `.github/workflows/ci.yml` | every PR, push to `main` | `lint`, `typecheck`, `test`, `build`, `e2e`, `perf`, `lighthouse`, `secrets`, `audit` |
+| `.github/workflows/pr-title.yml` | PR opened, edited, pushed to, reopened | `pr-title` (commitlint on the PR title; an edit re-runs only this workflow) |
 | `.github/workflows/codeql.yml` | PRs to `main`, push to `main`, weekly | CodeQL for `javascript-typescript` and `actions` |
 | `.github/workflows/release-please.yml` | push to `main` | opens/updates the release PR; merging it tags `vX.Y.Z` and publishes a GitHub release |
 | `.github/dependabot.yml` | weekly (npm), monthly (actions) | grouped update PRs |
+
+### `pr-title.yml` job
+
+| Job | Runs | Blocks merge |
+|---|---|---|
+| PR title (Conventional Commit) | commitlint on the PR title, which becomes the squash commit | yes (PRs only) |
 
 ### `ci.yml` jobs
 
 | Job | Runs | Blocks merge |
 |---|---|---|
 | Lint | `pnpm format:check` + `pnpm lint` (ESLint incl. package boundaries) + `pnpm check:architecture` (dependency graph, V-17) | yes |
-| PR title (Conventional Commit) | commitlint on the PR title, which becomes the squash commit | yes (PRs only) |
 | Typecheck | `pnpm typecheck` | yes |
 | Unit tests (coverage) | `pnpm coverage`; per-package gates; coverage uploaded as artifact `coverage` | yes |
 | Build | `pnpm build` | yes |
@@ -85,7 +91,7 @@ no force pushes or deletions, and these required checks:
 | `ERR_PNPM_OUTDATED_LOCKFILE` | Run `pnpm install` locally and commit `pnpm-lock.yaml`. |
 | `ERR_PNPM_IGNORED_BUILDS` after adding a package | Decide in `pnpm-workspace.yaml` `allowBuilds` (prefer `false` for packages with prebuilt binaries). |
 | Version rejected by `minimumReleaseAge` | Wait a day, or add the exact version to `minimumReleaseAgeExclude` after reviewing it. |
-| PR title check fails | Rename the PR to `type(scope): summary` with a type and scope from AGENTS.md §7. |
+| PR title check fails | Rename the PR to `type(scope): summary` with a type and scope from AGENTS.md §7 (`gh pr edit <n> --title "..."`). Only the `PR title` workflow re-runs. Create PRs with `gh pr create --title`, never let GitHub derive the title from the branch name. |
 | E2E fails | Download the `playwright-report` artifact; open `trace.zip` at https://trace.playwright.dev. |
 | Coverage below threshold | Add tests; lowering a gate needs an ADR (ADR-0008). |
 

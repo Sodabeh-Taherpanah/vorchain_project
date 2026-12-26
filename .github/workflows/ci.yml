@@ -2,8 +2,8 @@ name: CI
 
 on:
   pull_request:
-    # `edited` re-runs the PR title check after a title fix.
-    types: [opened, synchronize, reopened, edited]
+    # Title edits are handled by pr-title.yml, so they do not re-run this whole workflow.
+    types: [opened, synchronize, reopened]
   push:
     branches: [main]
 
@@ -39,25 +39,6 @@ jobs:
       - run: pnpm lint
       # V-17: package graph and engine purity, independent of ESLint (docs/architecture/business-alignment.md).
       - run: pnpm check:architecture
-
-  pr-title:
-    name: PR title (Conventional Commit)
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-        with:
-          turbo-cache-key: pr-title
-      # The squash-merge commit uses the PR title (ADR-0009). Passed via env, never inlined,
-      # so a crafted title cannot inject shell commands.
-      - name: Lint PR title with commitlint
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint --verbose
 
   typecheck:
     name: Typecheck

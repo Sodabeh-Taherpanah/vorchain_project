@@ -1,0 +1,40 @@
+name: PR title
+
+# Its own workflow so that fixing a title re-runs only this check, not the whole CI (ci.yml no
+# longer listens to `edited`). The job name stays `PR title (Conventional Commit)`, so a required
+# status check by that name keeps working.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+# A newer run for the same PR (e.g. a second title edit) supersedes the older one.
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  FORCE_COLOR: '1'
+  # Hooks are for local commits only.
+  LEFTHOOK: '0'
+
+jobs:
+  pr-title:
+    name: PR title (Conventional Commit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          turbo-cache-key: pr-title
+      # The squash-merge commit uses the PR title (ADR-0009). Passed via env, never inlined,
+      # so a crafted title cannot inject shell commands.
+      - name: Lint PR title with commitlint
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint --verbose
