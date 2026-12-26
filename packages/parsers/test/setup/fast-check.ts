@@ -4,7 +4,7 @@
  * as the engine: explore other inputs or replay a failure with `FC_SEED=<n> pnpm --filter
  * @vorchain/parsers test`.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 const DEFAULT_FC_SEED = 20261005;
 

@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { compareCodePoints } from './compare.ts';
@@ -70,7 +70,7 @@ describe('percentile', () => {
   it('stays within [min, max] and grows with p', () => {
     const values = fc.array(fc.integer({ min: -50, max: 50 }), { minLength: 1, maxLength: 40 });
     const p = fc.double({ min: 0, max: 1, noNaN: true });
-    fc.assert(
+    void fc.assert(
       fc.property(values, p, p, (v, p1, p2) => {
         const [low, high] = p1 <= p2 ? [p1, p2] : [p2, p1];
         expect(percentile(v, low)).toBeGreaterThanOrEqual(Math.min(...v));
@@ -209,7 +209,7 @@ describe('computeSupplierStats', () => {
     // integers can never land on .5. The tie rule still matters for the percentile helper itself.
     expect(pyRound(percentile([2, 3], 0.5))).toBe(2);
     expect(pyRound(percentile([3, 4], 0.5))).toBe(4);
-    fc.assert(
+    void fc.assert(
       fc.property(fc.array(fc.integer({ min: -30, max: 60 }), { minLength: 1 }), (delays) => {
         expect(Math.abs(percentile(delays, 0.8) % 1)).not.toBeCloseTo(0.5, 6);
       }),
@@ -229,7 +229,7 @@ describe('computeSupplierStats properties', () => {
     .map((rows) => rows.map((r) => delivery(r.supplier, r.promised, r.actual)));
 
   it('keeps 0 <= onTimeRate <= 1, p80 >= 0 and p80 >= rounded median delay', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(history, (h) => {
         for (const s of computeSupplierStats(h)) {
           const delays = h
@@ -252,7 +252,7 @@ describe('computeSupplierStats properties', () => {
   });
 
   it('does not depend on the order of the history rows', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(
         history.chain((h) =>
           fc.tuple(fc.constant(h), fc.shuffledSubarray(h, { minLength: h.length })),
@@ -270,7 +270,7 @@ describe('computeSupplierStats properties', () => {
   });
 
   it('returns each supplier once, in order of its first complete history row', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(history, (h) => {
         const firstSeen = h
           .filter((r) => r.promisedDate !== null && r.actualDate !== null)

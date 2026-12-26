@@ -9,7 +9,7 @@
  *
  * A test that passes its own `seed` to `fc.assert` (e.g. the perf test) keeps that seed.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 /** The fixtures' as-of date (2026-10-05), also the seed of the Python vector generator. */
 export const DEFAULT_FC_SEED = 20261005;

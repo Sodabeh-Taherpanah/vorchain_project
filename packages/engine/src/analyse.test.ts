@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { analyse } from './analyse.ts';
@@ -490,7 +490,7 @@ describe('analyse: properties', () => {
   );
 
   it('CRITICAL => minProjectedStock < 0 (whole quantities)', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(wholeQuantities, ({ data, horizonDays }) => {
         const report = analyse(toInput(data), { asOf: AS_OF, horizonDays });
         for (const e of report.exceptions) {
@@ -502,7 +502,7 @@ describe('analyse: properties', () => {
   });
 
   it('CRITICAL => minProjectedStock <= 0 with fractional quantities (pyRound(-0.4) is 0)', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const report = analyse(toInput(data), { asOf: AS_OF, horizonDays });
         for (const e of report.exceptions) {
@@ -513,7 +513,7 @@ describe('analyse: properties', () => {
   });
 
   it('exceptions are sorted by score, dated inside the window, and consistently flagged', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const report = analyse(toInput(data), { asOf: AS_OF, horizonDays });
         const { exceptions, summary } = report;
@@ -533,7 +533,7 @@ describe('analyse: properties', () => {
   });
 
   it('every exception has at least one action, and a hidden one says why it is hidden', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const report = analyse(toInput(data), { asOf: AS_OF, horizonDays });
         for (const e of report.exceptions) {
@@ -554,7 +554,7 @@ describe('analyse: properties', () => {
   });
 
   it('PO_OVERDUE: one per overdue PO of the material, after all prototype reasons', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const full = toInput(data);
         const report = analyse(full, { asOf: AS_OF, horizonDays });
@@ -576,7 +576,7 @@ describe('analyse: properties', () => {
   });
 
   it('the overdue list holds exactly the POs promised before asOf, in PO-file order', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const full = toInput(data);
         const report = analyse(full, { asOf: AS_OF, horizonDays });
@@ -591,7 +591,7 @@ describe('analyse: properties', () => {
   });
 
   it('overdue info changes nothing else: without PO_OVERDUE, reasons and actions are the rules', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const full = toInput(data);
         const stats = statsBySupplier(computeSupplierStats(full.supplierHistory));
@@ -623,7 +623,7 @@ describe('analyse: properties', () => {
     const withExtra = anyQuantities.chain((sample) =>
       fc.record({ sample: fc.constant(sample), extra: extraOrder(sample.horizonDays) }),
     );
-    fc.assert(
+    void fc.assert(
       fc.property(withExtra, ({ sample, extra }) => {
         const options = { asOf: AS_OF, horizonDays: sample.horizonDays };
         // One row per material, so an exception maps to exactly one row before and after.
@@ -650,7 +650,7 @@ describe('analyse: properties', () => {
   it('the ERP view never shows a problem earlier than the realistic view (no overdue POs)', () => {
     // ADR-0008: "realistic view is never better than ERP view" for inputs whose POs are all
     // promised on or after asOf (an overdue PO counts only in the realistic view, ADR-0005 item 5).
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const notOverdue = { ...data, orders: data.orders.filter((o) => o.at >= 0) };
         const report = analyse(toInput(notOverdue), { asOf: AS_OF, horizonDays });
@@ -664,7 +664,7 @@ describe('analyse: properties', () => {
   });
 
   it('equals a stable sort of the material rows analysed one by one (ties keep file order)', () => {
-    fc.assert(
+    void fc.assert(
       fc.property(anyQuantities, ({ data, horizonDays }) => {
         const full = toInput(data);
         const options = { asOf: AS_OF, horizonDays };

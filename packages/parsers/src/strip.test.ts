@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { stripPython } from './strip.ts';
@@ -25,7 +25,7 @@ describe('stripPython', () => {
     expect(stripPython(input)).toBe(expected);
   });
 
-  it('removes every Python whitespace character and nothing else at the edges', () => {
+  it('removes every Python whitespace character and nothing else at the edges', async () => {
     const space = fc.constantFrom(...PYTHON_SPACES);
     // Any code point, lone surrogates included. Built from integers because fast-check's
     // `unit: 'binary'` strings take ~30 ms each to generate, which pushed this test past 5 s.
@@ -34,7 +34,7 @@ describe('stripPython', () => {
       .map((codePoints) => String.fromCodePoint(...codePoints))
       .filter((text) => !PYTHON_SPACES.includes(text.at(0) ?? ' '))
       .filter((text) => !PYTHON_SPACES.includes(text.at(-1) ?? ' '));
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(space), core, fc.array(space), (before, text, after) => {
         expect(stripPython(before.join('') + text + after.join(''))).toBe(text);
       }),

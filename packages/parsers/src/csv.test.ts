@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { readCsv } from './csv.ts';
@@ -235,8 +235,8 @@ function rectangularTable(cell: fc.Arbitrary<string>): fc.Arbitrary<string[][]> 
 }
 
 describe('readCsv properties', () => {
-  it('reads back any table of plain cells written with any delimiter and line break', () => {
-    fc.assert(
+  it('reads back any table of plain cells written with any delimiter and line break', async () => {
+    await fc.assert(
       fc.property(rectangularTable(plainCell), delimiters, lineBreaks, (rows, delimiter, eol) => {
         const text = rows.map((cells) => cells.join(delimiter)).join(eol) + eol;
         const result = table('x.csv', text);
@@ -247,9 +247,9 @@ describe('readCsv properties', () => {
     );
   });
 
-  it('reads back any fully quoted table, numbering rows by physical line', () => {
+  it('reads back any fully quoted table, numbering rows by physical line', async () => {
     const quote = (cell: string): string => `"${cell.replaceAll('"', '""')}"`;
-    fc.assert(
+    await fc.assert(
       fc.property(rectangularTable(anyCell), delimiters, (rows, delimiter) => {
         const lines = rows.map((cells) => cells.map(quote).join(delimiter));
         const result = table('x.csv', lines.join('\n'));
@@ -263,9 +263,9 @@ describe('readCsv properties', () => {
     );
   });
 
-  it('never puts anything but code, file name, line and fixed params into an error', () => {
+  it('never puts anything but code, file name, line and fixed params into an error', async () => {
     const allowedKeys = ['code', 'fileName', 'params', 'row'];
-    fc.assert(
+    await fc.assert(
       fc.property(fc.uint8Array({ maxLength: 512 }), (bytes) => {
         const result = readCsv({ name: 'x.csv', bytes });
         if (result.ok) return;
@@ -282,8 +282,8 @@ describe('readCsv properties', () => {
     );
   });
 
-  it('never throws on arbitrary bytes', () => {
-    fc.assert(
+  it('never throws on arbitrary bytes', async () => {
+    await fc.assert(
       fc.property(fc.uint8Array({ maxLength: 512 }), (bytes) => {
         const result = readCsv({ name: 'x.csv', bytes });
         expect(typeof result.ok).toBe('boolean');

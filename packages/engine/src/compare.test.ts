@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { compareCodePoints } from './compare.ts';
@@ -35,7 +35,7 @@ describe('compareCodePoints', () => {
       return x.length - y.length;
     };
     const text = fc.string({ unit: 'binary', maxLength: 6 });
-    fc.assert(
+    void fc.assert(
       fc.property(text, text, (a, b) => {
         expect(Math.sign(compareCodePoints(a, b))).toBe(Math.sign(reference(a, b)));
       }),

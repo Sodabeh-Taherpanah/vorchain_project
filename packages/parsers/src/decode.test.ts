@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { decodeText, detectNonText } from './decode.ts';
@@ -86,8 +86,8 @@ describe('decodeText', () => {
     expect(decodeText(whole.subarray(2, whole.length - 2)).text).toBe('Größe');
   });
 
-  it('never throws on arbitrary bytes and is lossless (re-encodes to the input)', () => {
-    fc.assert(
+  it('never throws on arbitrary bytes and is lossless (re-encodes to the input)', async () => {
+    await fc.assert(
       fc.property(fc.uint8Array({ maxLength: 256 }), (input) => {
         const { text, encoding } = decodeText(input);
         const body = hasBom(input) ? input.subarray(3) : input;
@@ -97,8 +97,8 @@ describe('decodeText', () => {
     );
   });
 
-  it('decodes every valid UTF-8 text unchanged', () => {
-    fc.assert(
+  it('decodes every valid UTF-8 text unchanged', async () => {
+    await fc.assert(
       fc.property(fc.string({ unit: 'grapheme', maxLength: 64 }), (text) => {
         fc.pre(!text.startsWith('\ufeff'));
         expect(decodeText(utf8(text))).toEqual({ text, encoding: 'utf-8' });

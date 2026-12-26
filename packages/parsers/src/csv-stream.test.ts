@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { readCsv } from './csv.ts';
@@ -100,7 +100,7 @@ describe('streamCsv equals readCsv', () => {
       '€',
     );
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(piece, { maxLength: 80 }).map((p) => p.join('')),
         fc.integer({ min: 1, max: 12 }),
         async (text, size) => {
