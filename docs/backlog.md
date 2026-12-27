@@ -858,7 +858,7 @@ tasks, following the guide. Document order below is the work order.
 ---
 
 ## P1-31: Design: landing page visual design
-- [ ] Done
+- [x] Done
 - **Owner:** builder
 - **Why:** the landing page is the first impression for customers and portfolio reviewers; P1-21
   delivered correct content but a plain text page.
@@ -880,6 +880,9 @@ tasks, following the guide. Document order below is the work order.
 - **Packages:** `apps/web`
 - **Branch:** `feat/ui-landing-design`
 - **Commits:** `feat(ui): add landing page visual design`
+
+- **Evidence:** `app/[locale]/home-page.test.tsx` (mock-up built from engine results with a hidden-risk badge, hidden from assistive technology, no controls or headings in it; ERP comparison), `e2e/landing.spec.ts` (no horizontal scroll at 360 px and text alternative in de and en; chart box unchanged), `e2e/a11y.spec.ts` (axe, both themes). `pnpm check` and build pass; Chromium e2e 183 of 184, the one failure (`i18n-routing.spec.ts` cookie test) passed in 3 re-runs. `pnpm budget:bundle`: 182.8 KB, unchanged (no new client JS). Local `pnpm lhci` (mobile, median of 3): `/de` Performance 99, Accessibility 100, Best practices 96, SEO 100, LCP 0.92 s, CLS 0.001. Screenshots at 1280 and 360 px, light and dark, de and en, checked by eye.
+- **Deviations from backlog:** (1) The ERP card does not read "ERP: ok": for the sample material the ERP does see a shortage, ten days later, so it says "not until" with that date ("ok" shows only when the ERP sees none). (2) The commit scope is `web`, not `ui`, since the change is almost all in `apps/web`. (3) The branch is `feat/P1-31-ui-landing-design`.
 
 ---
 

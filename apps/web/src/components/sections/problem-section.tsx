@@ -1,6 +1,9 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
+import type { LandingPreview } from '@/lib/landing-preview.ts';
+
+import { ErpComparison } from './erp-comparison.tsx';
 import { Section } from './section.tsx';
 
 const POINTS = ['promised', 'late', 'hidden'] as const;
@@ -9,7 +12,13 @@ const POINTS = ['promised', 'late', 'hidden'] as const;
  * "Das Problem": why the ERP view is too optimistic. `chart` is the hidden-risk figure (P1-22); the
  * page loads its data, so this section stays a plain synchronous Server Component.
  */
-export function ProblemSection({ chart }: { chart: ReactNode }) {
+export function ProblemSection({
+  chart,
+  comparison,
+}: {
+  chart: ReactNode;
+  comparison: LandingPreview['comparison'];
+}) {
   const t = useTranslations('home.problem');
 
   return (
@@ -25,6 +34,7 @@ export function ProblemSection({ chart }: { chart: ReactNode }) {
               </li>
             ))}
           </ul>
+          <ErpComparison comparison={comparison} />
         </div>
         {chart}
       </div>

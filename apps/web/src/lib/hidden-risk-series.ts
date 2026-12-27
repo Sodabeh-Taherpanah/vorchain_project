@@ -6,6 +6,7 @@
 import {
   materialId,
   projectionSeries,
+  type AnalysisInput,
   type IsoDate,
   type ProjectionSeries,
 } from '@vorchain/engine';
@@ -22,6 +23,17 @@ export interface HiddenRiskSeries {
   readonly asOf: IsoDate;
 }
 
+/** The parsed German sample and its analysis date. Build-time only. */
+export async function loadSampleInput(): Promise<{ input: AnalysisInput; asOf: IsoDate }> {
+  const dataset = sampleDatasets.de;
+  const encoder = new TextEncoder();
+  const { input } = await loadSources(
+    dataset.files.map((f) => chunkSourceFromBytes(f.name, encoder.encode(f.content))),
+  );
+  if (input === null) throw new Error('landing page: the bundled sample did not load');
+  return { input, asOf: dataset.asOf };
+}
+
 /**
  * Projects `HIDDEN_RISK_MATERIAL` over the default 28-day window of the `de` sample.
  *
@@ -29,15 +41,10 @@ export interface HiddenRiskSeries {
  * (a build-time programmer error: the build must fail rather than ship an empty chart).
  */
 export async function loadHiddenRiskSeries(): Promise<HiddenRiskSeries> {
-  const dataset = sampleDatasets.de;
-  const encoder = new TextEncoder();
-  const { input } = await loadSources(
-    dataset.files.map((f) => chunkSourceFromBytes(f.name, encoder.encode(f.content))),
-  );
-  if (input === null) throw new Error('hidden-risk chart: the bundled sample did not load');
+  const { input, asOf } = await loadSampleInput();
   const series = projectionSeries(input, materialId(HIDDEN_RISK_MATERIAL), {
-    asOf: dataset.asOf,
+    asOf,
     horizonDays: DEFAULT_HORIZON_DAYS,
   });
-  return { series, asOf: dataset.asOf };
+  return { series, asOf };
 }

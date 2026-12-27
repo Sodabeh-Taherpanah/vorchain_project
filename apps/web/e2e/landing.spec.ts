@@ -75,3 +75,20 @@ test('the hidden-risk chart is in the first paint at a fixed 16:10 box and has a
   await expect(figure.locator('figcaption')).toContainText('M0030');
   expect(await figure.locator('script').count()).toBe(0);
 });
+
+for (const locale of ['de', 'en'] as const) {
+  test(`${locale}: no horizontal scroll at 360 px and the mock-up has a text alternative`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 780 });
+    await page.goto(`/${locale}`);
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    const preview = page.getByTestId('product-preview');
+    await expect(preview.locator('figcaption')).toBeVisible();
+    await expect(preview.getByRole('table')).toHaveCount(0);
+  });
+}
