@@ -135,3 +135,26 @@ describe.each(['de', 'en'] as const)('structured data (%s)', (locale) => {
     expect(faq.mainEntity.map((q) => q.name)).toEqual(visible);
   });
 });
+
+describe.each(['de', 'en'] as const)('product preview (%s)', (locale) => {
+  it('shows engine results with a hidden risk, hidden from assistive technology', async () => {
+    const { m, container } = await renderHome(locale);
+
+    const figure = within(container).getByTestId('product-preview');
+    const mockup = figure.querySelector('[aria-hidden="true"]');
+    expect(mockup?.textContent).toContain(catalogs[locale].demo.report.table.hiddenBadge);
+    expect(mockup?.querySelector('a, button, input, h1, h2, h3')).toBeNull();
+    expect(mockup?.querySelectorAll('tbody tr')).toHaveLength(3);
+    expect(figure.querySelector('figcaption')?.textContent).toMatch(/\d/);
+    expect(figure.querySelector('figcaption')?.textContent).not.toContain('{');
+    expect(m.preview.caption).toContain('{hidden}');
+  });
+
+  it('contrasts the ERP view with the realistic shortage date', async () => {
+    const { container } = await renderHome(locale);
+
+    const terms = [...container.querySelectorAll('#problem dt')].map((dt) => dt.textContent);
+    expect(terms).toHaveLength(2);
+    expect(terms.every((term) => term.includes('M0030'))).toBe(true);
+  });
+});

@@ -8,6 +8,7 @@ import { HowItWorksSection } from '@/components/sections/how-it-works-section.ts
 import { PrivacySection } from '@/components/sections/privacy-section.tsx';
 import { HiddenRiskChart } from '@/components/sections/hidden-risk-chart.tsx';
 import { loadHiddenRiskSeries } from '@/lib/hidden-risk-series.ts';
+import { loadLandingPreview } from '@/lib/landing-preview.ts';
 import { LandingStructuredData } from '@/components/seo/landing-structured-data.tsx';
 import { ProblemSection } from '@/components/sections/problem-section.tsx';
 
@@ -24,12 +25,12 @@ export async function generateMetadata({
 /** Landing page (spec §3): static Server Components only, so `/` ships no page-specific JS.
  * The chart's data is computed by the engine while the page is generated (ADR-0011). */
 export default async function HomePage() {
-  const { series } = await loadHiddenRiskSeries();
+  const [{ series }, preview] = await Promise.all([loadHiddenRiskSeries(), loadLandingPreview()]);
   return (
     <>
       <LandingStructuredData />
-      <Hero />
-      <ProblemSection chart={<HiddenRiskChart series={series} />} />
+      <Hero preview={preview} />
+      <ProblemSection chart={<HiddenRiskChart series={series} />} comparison={preview.comparison} />
       <HowItWorksSection />
       <PrivacySection />
       <FaqSection />

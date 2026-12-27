@@ -37,6 +37,13 @@
         "captionLater": "Material {material}: Die ERP-Sicht zeigt den Engpass erst ab {erpDate} an. Mit der echten Lieferverspätung des Lieferanten ist der Bestand schon am {date} aufgebraucht, also früher.",
         "captionCalm": "Material {material}: In beiden Sichten reicht der Bestand in den nächsten {days} Tagen.",
         "source": "Berechnet von der Vorchain-Engine aus den Beispieldaten."
+      },
+      "compare": {
+        "erp": "Im ERP: {material}",
+        "real": "In der Realität: {material}",
+        "ok": "Alles in Ordnung",
+        "shortage": "Engpass am {date}",
+        "later": "Engpass erst am {date}"
       }
     },
     "howItWorks": {
@@ -92,6 +99,9 @@
       "title": "Engpässe früher sehen",
       "text": "Sie möchten Vorchain mit Ihren eigenen Daten testen oder haben Fragen? Schreiben Sie uns.",
       "button": "Kontakt aufnehmen"
+    },
+    "preview": {
+      "caption": "Ergebnis für die Beispieldaten. Kritisch: {critical}, Warnungen: {warning}, verdeckte Risiken: {hidden}."
     }
   },
   "demo": {

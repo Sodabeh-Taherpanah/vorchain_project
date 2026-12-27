@@ -200,3 +200,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Faint engineering-paper grid behind a hero; fades out downwards. Decoration only. */
+@utility bg-grid-fade {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, var(--foreground), transparent);
+}
