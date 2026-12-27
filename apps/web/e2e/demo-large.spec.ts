@@ -12,6 +12,13 @@ const ROWS = Number(process.env.E2E_LARGE_ROWS ?? 200_000);
 /** Backlog P1-27: a click must be handled this fast while the analysis runs. */
 const CLICK_BUDGET_MS = 100;
 
+/**
+ * Guard for the rest of the load: no single task may hold up a click longer than this. Looser than
+ * the click budget because a task's wall time doubles on a busy machine (measured 54 to 66 ms on
+ * its own, up to 107 ms with the whole suite running).
+ */
+const READING_TASK_BUDGET_MS = 200;
+
 /** The longest a single task may block the page (Long Tasks API reports tasks above 50 ms). */
 const LONG_TASK_BUDGET_MS = ROWS >= 1_000_000 ? 1000 : 500;
 
@@ -84,6 +91,37 @@ async function watchNextClick(page: Page) {
     page.evaluate(() => (window as unknown as { __click: { ms: number; busy: boolean } }).__click);
 }
 
+/**
+ * The longest task that started while the progressbar was in the page. The single click below is
+ * one sample at the start of the load; this covers the rest of it, since a click waits at most as
+ * long as the task that is running. Both ends are noted in the page: a question from the test
+ * would itself wait for a blocked page.
+ */
+async function watchReading(page: Page) {
+  await page.evaluate(() => {
+    const read = { from: Infinity, to: Infinity };
+    (window as unknown as { __read: typeof read }).__read = read;
+    new MutationObserver((_, observer) => {
+      const shown = document.querySelector('progress') !== null;
+      if (shown && read.from === Infinity) read.from = performance.now();
+      if (!shown && read.from !== Infinity) {
+        read.to = performance.now();
+        observer.disconnect();
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+  return () =>
+    page.evaluate(() => {
+      const w = window as unknown as {
+        __read: { from: number; to: number };
+        __longTasks: [number, number][];
+      };
+      const { from, to } = w.__read;
+      const during = w.__longTasks.filter(([start]) => start >= from && start < to);
+      return { ended: to !== Infinity, longest: Math.max(0, ...during.map(([, ms]) => ms)) };
+    });
+}
+
 async function openDemo(page: Page) {
   const sent: { method: string; url: string; body: string | null }[] = [];
   let ready = false;
@@ -113,6 +151,7 @@ test.describe('a large upload', () => {
     const toggle = await themeToggle.boundingBox();
     expect(toggle).not.toBeNull();
     const clickResult = await watchNextClick(page);
+    const readingResult = await watchReading(page);
 
     // Not awaited before the click: `setInputFiles` can return when the read is nearly done.
     const upload = page.getByTestId('file-input').setInputFiles(files);
@@ -134,6 +173,15 @@ test.describe('a large upload', () => {
     await expect(page.getByRole('status')).toHaveText(de.demo.status.complete, {
       timeout: 120_000,
     });
+    const reading = await readingResult();
+    test
+      .info()
+      .annotations.push({ type: 'reading-task-ms', description: reading.longest.toFixed(0) });
+    console.info(
+      `${String(ROWS)} rows: longest task while reading ${reading.longest.toFixed(0)} ms`,
+    );
+    expect(reading.ended, 'the load has finished').toBe(true);
+    expect(reading.longest).toBeLessThan(READING_TASK_BUDGET_MS);
     await page.getByLabel(de.demo.settings.asOf).fill(asOf);
 
     const region = page.getByRole('region', { name: de.demo.report.table.region });
