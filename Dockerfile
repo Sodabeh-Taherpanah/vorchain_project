@@ -27,10 +27,10 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 # arguments, not runtime variables (Coolify passes them as build args).
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_SITE_ENV
-ARG NEXT_PUBLIC_ANALYTICS_DOMAIN
+ARG NEXT_PUBLIC_ANALYTICS_SCRIPT_ID
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL \
     NEXT_PUBLIC_SITE_ENV=$NEXT_PUBLIC_SITE_ENV \
-    NEXT_PUBLIC_ANALYTICS_DOMAIN=$NEXT_PUBLIC_ANALYTICS_DOMAIN
+    NEXT_PUBLIC_ANALYTICS_SCRIPT_ID=$NEXT_PUBLIC_ANALYTICS_SCRIPT_ID
 RUN pnpm --filter @vorchain/web build
 
 # ---- runtime: only the traced standalone output, run as the unprivileged `node` user ---------

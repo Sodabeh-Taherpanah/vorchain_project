@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { Button } from '@vorchain/ui/components/button';
 
 import { useAnalysis, type AnalysisState } from '../../hooks/use-analysis.ts';
-import type { LoadProgress } from '../../workers/analysis-service.ts';
+import type { LoadProgress, LoadSummary } from '../../workers/analysis-service.ts';
 import {
   DEFAULT_HORIZON_DAYS,
   defaultAsOf,
@@ -17,6 +17,7 @@ import { DemoAnalysis, type ReportMessages } from './demo-analysis.tsx';
 import { FileDropzone } from './file-dropzone.tsx';
 import { MapCheckPanel } from './map-check-panel.tsx';
 import { addFiles, NO_SOURCE, removeFileAt, type DataSource } from './file-selection.ts';
+import { trackDemoEvent } from './demo-events.ts';
 import { SampleTemplates } from './sample-templates.tsx';
 
 /**
@@ -38,7 +39,7 @@ export function DemoDataSource({ reportMessages }: { readonly reportMessages: Re
 
   function chooseSample() {
     setSource({ kind: 'sample' });
-    void loadSample(locale);
+    void loadSample(locale).then(started);
   }
 
   function selectFiles(files: readonly File[]) {
@@ -48,7 +49,12 @@ export function DemoDataSource({ reportMessages }: { readonly reportMessages: Re
       return;
     }
     setSource({ kind: 'files', files });
-    void loadFiles(files);
+    void loadFiles(files).then(started);
+  }
+
+  // Funnel step 1: data was actually accepted (a failed or cancelled load returns null).
+  function started(load: LoadSummary | null) {
+    if (load !== null) trackDemoEvent('demo_started');
   }
 
   const selected = source.kind === 'files' ? source.files : [];

@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import '../globals.css';
 
+import { AnalyticsScript } from '@/components/analytics/analytics-script.tsx';
 import { MAIN_CONTENT_ID, SkipLink } from '@/components/layout/skip-link.tsx';
 import { SiteFooter } from '@/components/layout/site-footer.tsx';
 import { SiteHeader } from '@/components/layout/site-header.tsx';
@@ -89,6 +90,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             {children}
           </main>
           <SiteFooter />
+          <AnalyticsScript />
         </NextIntlClientProvider>
       </body>
     </html>

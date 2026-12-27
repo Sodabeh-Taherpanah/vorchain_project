@@ -6,7 +6,10 @@ import { describe, expect, it, vi } from 'vitest';
 import de from '../../../messages/de.json';
 import en from '../../../messages/en.json';
 import type { ContactState } from '@/lib/contact/submit.ts';
+import { track } from '@/lib/analytics.ts';
 import { ContactForm } from './contact-form.tsx';
+
+vi.mock('@/lib/analytics.ts', () => ({ track: vi.fn() }));
 
 const catalogs = { de, en } as const;
 
@@ -72,6 +75,7 @@ describe('ContactForm', () => {
     renderForm(() => Promise.resolve({ status: 'error', formError: 'rateLimited', values: {} }));
     await user.click(screen.getByRole('button', { name: 'Anfrage senden' }));
     expect((await screen.findByRole('alert')).textContent).toContain(de.contact.status.rateLimited);
+    expect(track).not.toHaveBeenCalled();
   });
 
   it('replaces the form with a confirmation after success', async () => {
@@ -81,5 +85,6 @@ describe('ContactForm', () => {
     await user.click(screen.getByRole('button', { name: 'Send request' }));
     expect((await screen.findByRole('status')).textContent).toBe(en.contact.status.successBody);
     expect(screen.queryByRole('button', { name: 'Send request' })).toBeNull();
+    expect(track).toHaveBeenCalledExactlyOnceWith('contact_submitted');
   });
 });

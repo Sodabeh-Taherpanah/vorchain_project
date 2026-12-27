@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { readAnalyticsConfig } from './src/lib/analytics-config';
 import { readMailEnv } from './src/lib/contact/env';
 import { securityHeaders } from './src/lib/security-headers';
 
@@ -20,6 +21,19 @@ const nextConfig: NextConfig = {
   ],
   poweredByHeader: false,
   reactStrictMode: true,
+  // Same-origin proxy for the cookieless analytics script and its events (ADR-0012), so the CSP
+  // stays `'self'` and blockers see first-party requests. Empty unless analytics are configured.
+  rewrites: () => {
+    const analytics = readAnalyticsConfig(process.env);
+    return Promise.resolve(
+      analytics === null
+        ? []
+        : [
+            { source: analytics.scriptPath, destination: analytics.upstream.script },
+            { source: analytics.eventPath, destination: analytics.upstream.event },
+          ],
+    );
+  },
   // `next dev` needs eval for hot reload, so the CSP applies to production builds only; the e2e
   // suite runs `next start` and so tests the real policy.
   headers: () => Promise.resolve(process.env.NODE_ENV === 'production' ? securityHeaders() : []),
@@ -36,7 +50,10 @@ const nextConfig: NextConfig = {
 // A broken mail setup (e.g. MAIL_TRANSPORT=brevo without a key) must fail the production build, not
 // a visitor's request (P1-25). Unset values fall back to the console transport.
 function config(phase: string): NextConfig {
-  if (phase === PHASE_PRODUCTION_BUILD) readMailEnv(process.env);
+  if (phase === PHASE_PRODUCTION_BUILD) {
+    readMailEnv(process.env);
+    readAnalyticsConfig(process.env);
+  }
   return withNextIntl(nextConfig);
 }
 

@@ -65,7 +65,7 @@ In the application's **Environment Variables**, add the keys from `.env.example`
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://<your-domain>` | **yes** (compiled into the browser code) |
 | `NEXT_PUBLIC_SITE_ENV` | `production` on the live site only; leave unset on previews (they then send `noindex` and `Disallow: /`) | **yes** |
-| `NEXT_PUBLIC_ANALYTICS_DOMAIN` | your analytics domain, or leave unset (P1-26) | **yes** |
+| `NEXT_PUBLIC_ANALYTICS_SCRIPT_ID` | the `pa-XXXXX` part of your Plausible script URL, or leave unset (P1-26). Only used when `NEXT_PUBLIC_SITE_ENV=production`; the script and events go through `/ev/...` on your own domain | **yes** |
 | `MAIL_TRANSPORT` | `brevo` in production, `console` for previews | no |
 | `BREVO_API_KEY` | from Brevo (ADR-0007) | no, and mark it secret |
 | `CONTACT_TO`, `CONTACT_FROM` | contact-form recipient and sender | no |

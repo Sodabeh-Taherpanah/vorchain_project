@@ -7,6 +7,7 @@ import { Button } from '@vorchain/ui/components/button';
 import { Callout } from '@vorchain/ui/components/callout';
 
 import { Link } from '@/i18n/navigation.ts';
+import { track } from '@/lib/analytics.ts';
 import { LIMITS, MESSAGE_MIN, type FieldName } from '@/lib/contact/schema.ts';
 import type { ContactState } from '@/lib/contact/submit.ts';
 
@@ -73,6 +74,10 @@ export function ContactForm({ action }: { readonly action: Action }) {
 
   const formRef = useRef<HTMLFormElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
+  // Funnel step 3 (name only, never the form's content). Skipped without JavaScript.
+  useEffect(() => {
+    if (state.status === 'success') track('contact_submitted');
+  }, [state.status]);
   useEffect(() => {
     if (state.status !== 'error') return;
     const firstInvalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
