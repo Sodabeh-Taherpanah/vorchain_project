@@ -4,7 +4,11 @@
       "startServerCommand": "pnpm --filter @vorchain/web start",
       "startServerReadyPattern": "Ready",
       "startServerReadyTimeout": 60000,
-      "url": ["http://localhost:3000/de", "http://localhost:3000/en"],
+      "url": [
+        "http://localhost:3000/de",
+        "http://localhost:3000/en",
+        "http://localhost:3000/de/demo"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--no-sandbox --headless=new"

@@ -392,7 +392,7 @@ changing any number (ADR-0005 item 5); the demo shows the note in P1-17.
 
 ```mermaid
 flowchart LR
-  dev["Developer / agent<br/>branch + PR"] --> gha["GitHub Actions<br/>lint, typecheck, test, e2e, gitleaks, CodeQL (lhci planned)"]
+  dev["Developer / agent<br/>branch + PR"] --> gha["GitHub Actions<br/>lint, typecheck, test, e2e, gitleaks, CodeQL, Lighthouse CI"]
   gha -- "PR" --> preview["Coolify preview deployment<br/>(Hetzner, planned P1-28; nothing is rented yet)"]
   gha -- "merge to main" --> rp["release-please<br/>release PR"]
   rp -- "release published" --> prod["Coolify production<br/>(Hetzner, Germany), vorchain domain"]

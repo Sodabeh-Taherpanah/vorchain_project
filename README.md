@@ -55,7 +55,7 @@ pnpm dev           # http://localhost:3000
 | `pnpm coverage` | Unit tests with coverage gates (engine 95 %, parsers 90 %, ui 90 %, web 80 %) |
 | `pnpm test:e2e` | Playwright against the production build (run `pnpm --filter @vorchain/web exec playwright install chromium` once) |
 | `pnpm format` / `pnpm format:check` | Prettier write / check |
-| `pnpm lhci` | Placeholder: prints a notice only; Lighthouse CI arrives with P1-27 |
+| `pnpm lhci` | Lighthouse CI budgets on `/de`, `/en` and `/de/demo` (needs a local Chrome or `CHROME_PATH`) |
 | `pnpm bench` | Engine and parse+analyse benchmarks (also run in CI) |
 | `pnpm map` | Refresh the task progress in `PROJECT_MAP.html` (also runs automatically when `docs/backlog.md` is committed) |
 

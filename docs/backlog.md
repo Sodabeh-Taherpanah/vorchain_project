@@ -1059,6 +1059,9 @@ tasks, following the guide. Document order below is the work order.
   - `ci: add lighthouse ci and bundle budget gates`
   - `test(web): run axe on every page in both locales`
 
+- **Evidence (not ticked: criterion 4 is not met):** (1) headers: `lib/security-headers.test.ts`, `e2e/csp.spec.ts` (HSTS added; no violations on every route in both locales, the sample demo and the AI click path in `demo-ai.spec.ts`). Fixed two eval probes by zod (contact form, AI chunk) and a `[::1]` CSP source that browsers reject. (2) `pnpm lhci` passed locally on `/de`, `/en`, `/de/demo` (`docs/performance.md`). (3) axe: `e2e/a11y.spec.ts` (V-15, unchanged). (4) **open:** `pnpm budget:bundle` measures 182.8 KB gzip for `/` against the 120 KB criterion; the enforced ceiling is 190 KB (`perf/bundle-baseline.json`). (5) `e2e/demo-large.spec.ts`: a click during the load of 200 000 rows passes the app's handlers in under 100 ms (6 to 27 ms locally), and the time is logged.
+- **Deviations from backlog:** (1) CSP violations are checked in the specs above, not on every e2e test. (2) `worker-src`, `script-src 'unsafe-inline'` and `connect-src https:` on `/demo` follow ADR-0018. (3) HSTS has no `includeSubDomains` or `preload`. (4) `@lhci/cli` is 0.18.0, not 0.15.x. (5) The click is measured while the worker reads the files, not during the engine run that follows.
+
 ---
 
 ## P1-28: Production deploy on Hetzner + Coolify, previews, GHCR image, domain, runbooks

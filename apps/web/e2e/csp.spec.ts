@@ -19,6 +19,21 @@ async function trackViolations(page: Page) {
   return () => page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
 }
 
+const PAGES = [
+  '/de',
+  '/de/demo',
+  '/de/kontakt',
+  '/de/impressum',
+  '/de/datenschutz',
+  '/en',
+  '/en/demo',
+  '/en/contact',
+  '/en/legal-notice',
+  '/en/privacy',
+  '/de/xyz',
+  '/en/xyz',
+];
+
 test.describe('security headers', () => {
   for (const path of ['/de', '/en', '/de/kontakt', '/en/demo']) {
     test(`${path} sends a strict CSP and the hardening headers`, async ({ request }) => {
@@ -29,6 +44,7 @@ test.describe('security headers', () => {
       expect(csp).toContain("object-src 'none'");
       expect(csp).toContain("frame-ancestors 'none'");
       expect(csp).not.toContain('unsafe-eval');
+      expect(headers['strict-transport-security']).toBe('max-age=31536000');
       expect(headers['x-content-type-options']).toBe('nosniff');
       expect(headers['x-frame-options']).toBe('DENY');
       expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
@@ -55,9 +71,11 @@ test('the demo runs under the CSP without a single violation', async ({ page }) 
   expect(await violations()).toEqual([]);
 });
 
-test('the landing page runs under the CSP without a single violation', async ({ page }) => {
+test('every page runs under the CSP without a single violation', async ({ page }) => {
   const violations = await trackViolations(page);
-  await page.goto('/de');
-  await page.waitForLoadState('networkidle');
-  expect(await violations()).toEqual([]);
+  for (const path of PAGES) {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(await violations(), path).toEqual([]);
+  }
 });
