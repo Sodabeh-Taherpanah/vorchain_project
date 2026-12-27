@@ -222,7 +222,7 @@ describe('DemoDataSource', () => {
     vi.useRealTimers();
   });
 
-  it('fires the demo_completed hook once per load, with no data attached', async () => {
+  it('fires demo_started and demo_completed once, with no data attached', async () => {
     renderDemo();
     await userEvent.click(screen.getByRole('button', { name: de.demo.dataSource.loadSample }));
     await screen.findByRole('table');
@@ -233,8 +233,8 @@ describe('DemoDataSource', () => {
       expect(service.analyse).toHaveBeenLastCalledWith({ asOf: '2026-10-05', horizonDays: 14 });
     });
 
-    expect(trackDemoEvent).toHaveBeenCalledOnce();
-    expect(trackDemoEvent).toHaveBeenCalledWith('demo_completed');
+    // The funnel: data accepted, then the first report; a settings change adds nothing.
+    expect(vi.mocked(trackDemoEvent).mock.calls).toEqual([['demo_started'], ['demo_completed']]);
   });
 
   it('opens the projection drawer from a row by keyboard and returns focus on Escape', async () => {

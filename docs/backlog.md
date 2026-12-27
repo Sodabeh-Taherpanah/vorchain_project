@@ -1012,7 +1012,7 @@ tasks, following the guide. Document order below is the work order.
 ---
 
 ## P1-26: Cookieless analytics for three funnel events
-- [ ] Done
+- [x] Done
 - **Owner:** builder
 - **Why:** measure the spec's success metrics without cookies or data leakage (ADR-0012).
 - **Acceptance criteria:**
@@ -1028,6 +1028,9 @@ tasks, following the guide. Document order below is the work order.
 - **Packages:** `apps/web`
 - **Branch:** `feat/privacy-analytics`
 - **Commits:** `feat(web): add cookieless analytics for demo and contact funnel`
+
+- **Evidence:** unit: `lib/analytics-config.test.ts` (off without id, off outside production, proxy and upstream URLs, no blocklist words in paths, ids that could redirect the proxy are rejected), `lib/analytics.test.ts` (no-op without the script, passes only the name, compiler rejects unknown events and properties), `components/analytics/analytics-script.test.tsx` (nothing on previews or without id; proxied script `afterInteractive`, no `plausible.io` in the page), `components/demo/demo-events.test.ts` (name only, once per session), `demo-data-source.test.tsx` (`demo_started` then `demo_completed`, once), `contact-form.test.tsx` (`contact_submitted` only on success). e2e `analytics.spec.ts` (Chromium, 4 tests): stand-in `window.plausible` receives exactly `['demo_started']`, `['demo_completed']` for the sample and for an upload of the privacy fixtures, `['contact_submitted']` after a contact request; every posted body is exactly `{n, u}` and contains no cell of the uploaded files, no name or email; the default build sends nothing to `/ev/`. Manual: build with `NEXT_PUBLIC_SITE_ENV=production NEXT_PUBLIC_ANALYTICS_SCRIPT_ID=pa-test123`: `/de` and `/de/demo` carry `/ev/js/script.js` and no `plausible.io`, CSP unchanged, `POST /ev/api/event` is proxied (202), `/ev/js/script.js` is proxied (upstream 404 for the fake id, no locale redirect). `pnpm lint`, `typecheck`, `test` green.
+- **Deviations from backlog:** (1) Env var is `NEXT_PUBLIC_ANALYTICS_SCRIPT_ID`, not `..._DOMAIN`: Plausible now identifies a site by its `pa-XXXXX.js` script (ADR-0012 updated). (2) Proxy paths are `/ev/...`, not `/stats/...`, because blockers match such names; the locale proxy matcher skips `/ev/`. (3) The e2e build has no script id, so the e2e stubs `window.plausible` and `/ev/api/event` instead of enabling the real script; script injection and rewrites are covered by unit tests and the manual production-flag build above. (4) "Once per session" is once per page session, in memory only (no cookie or storage). (5) `contact_submitted` is not counted for a no-JavaScript submission.
 
 ---
 

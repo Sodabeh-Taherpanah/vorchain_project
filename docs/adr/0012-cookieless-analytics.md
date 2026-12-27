@@ -23,7 +23,7 @@ Spec §1 defines three success metrics: demo started, demo completed, contact fo
 ## Decision
 We choose **option 1, Plausible (EU cloud)**, integrated behind a tiny `track(event)` wrapper
 that only accepts the literal union `'demo_started' | 'demo_completed' | 'contact_submitted'` and
-**no properties**. The script is loaded only when `NEXT_PUBLIC_ANALYTICS_DOMAIN` is set (so preview
+**no properties**. The script is loaded only when `NEXT_PUBLIC_ANALYTICS_SCRIPT_ID` is set (so preview
 and local builds send nothing) and is proxied through our own origin (`/stats/*` rewrite) so CSP
 `connect-src` stays `'self'`. If the owner prefers free, Umami Cloud EU is a drop-in replacement
 behind the same wrapper.
@@ -36,3 +36,15 @@ behind the same wrapper.
 
 ## References
 - https://plausible.io/data-policy , https://plausible.io/docs/proxy/introduction (checked 2026-09-25)
+
+## Update 2026-12-27 (P1-26)
+- Plausible's current snippet identifies the site by a per-site script (`/js/pa-XXXXX.js`) and an
+  `init({ endpoint })` call, not by a domain attribute. So the variable is now
+  `NEXT_PUBLIC_ANALYTICS_SCRIPT_ID` (it replaces `NEXT_PUBLIC_ANALYTICS_DOMAIN`).
+- The proxy paths are `/ev/js/script.js` and `/ev/api/event`, not `/stats/...`: Plausible's proxy
+  guide warns that paths with "stats", "analytics" or "plausible" get blocked. The locale proxy
+  skips `/ev/`.
+- Analytics load only for `NEXT_PUBLIC_SITE_ENV=production` with a script id. Check once after the
+  first deploy that the Plausible dashboard sees visits (the proxy must forward the visitor IP in
+  `X-Forwarded-For`; Plausible answers 202 even when it drops an event).
+- Source: https://plausible.io/docs/proxy/guides/nextjs (checked 2026-12-27).
