@@ -9,6 +9,9 @@ import de from '../messages/de.json' with { type: 'json' };
  */
 const ROWS = Number(process.env.E2E_LARGE_ROWS ?? 200_000);
 
+/** Backlog P1-27: a click must be handled this fast while the analysis runs. */
+const CLICK_BUDGET_MS = 100;
+
 /** The longest a single task may block the page (Long Tasks API reports tasks above 50 ms). */
 const LONG_TASK_BUDGET_MS = ROWS >= 1_000_000 ? 1000 : 500;
 
@@ -59,6 +62,28 @@ async function watchLongTasks(page: Page) {
   };
 }
 
+/**
+ * Records, for the next click, the time from the input event until it has passed the app's own
+ * handlers (a bubble listener on `window` runs after React's), and whether the progressbar was
+ * still shown then.
+ */
+async function watchNextClick(page: Page) {
+  await page.evaluate(() => {
+    window.addEventListener(
+      'click',
+      (event) => {
+        (window as unknown as { __click: { ms: number; busy: boolean } }).__click = {
+          ms: performance.now() - event.timeStamp,
+          busy: document.querySelector('progress') !== null,
+        };
+      },
+      { once: true },
+    );
+  });
+  return () =>
+    page.evaluate(() => (window as unknown as { __click: { ms: number; busy: boolean } }).__click);
+}
+
 async function openDemo(page: Page) {
   const sent: { method: string; url: string; body: string | null }[] = [];
   let ready = false;
@@ -82,12 +107,30 @@ test.describe('a large upload', () => {
     const sent = await openDemo(page);
     const tasks = await watchLongTasks(page);
     const { files, asOf } = largeFiles();
+    // Both are prepared before the upload: the load is over in about a second on a fast machine,
+    // too soon for a locator round trip after the progressbar shows up.
+    const themeToggle = page.getByRole('button', { name: de.theme.toggle });
+    const toggle = await themeToggle.boundingBox();
+    expect(toggle).not.toBeNull();
+    const clickResult = await watchNextClick(page);
 
-    await page.getByTestId('file-input').setInputFiles(files);
+    // Not awaited before the click: `setInputFiles` can return when the read is nearly done.
+    const upload = page.getByTestId('file-input').setInputFiles(files);
+    await page.getByRole('progressbar', { name: de.demo.status.progressLabel }).waitFor();
+    await page.mouse.click(
+      (toggle?.x ?? 0) + (toggle?.width ?? 0) / 2,
+      (toggle?.y ?? 0) + (toggle?.height ?? 0) / 2,
+    );
+    await upload;
     const afterUpload = await tasks.mark();
-    await expect(
-      page.getByRole('progressbar', { name: de.demo.status.progressLabel }),
-    ).toBeVisible();
+    await expect(themeToggle).toHaveAttribute('aria-pressed', 'true');
+    const click = await clickResult();
+    console.info(
+      `${String(ROWS)} rows: click during analysis handled in ${click.ms.toFixed(0)} ms`,
+    );
+    test.info().annotations.push({ type: 'click-ms', description: click.ms.toFixed(0) });
+    expect(click.busy, 'the analysis was still running').toBe(true);
+    expect(click.ms).toBeLessThan(CLICK_BUDGET_MS);
     await expect(page.getByRole('status')).toHaveText(de.demo.status.complete, {
       timeout: 120_000,
     });

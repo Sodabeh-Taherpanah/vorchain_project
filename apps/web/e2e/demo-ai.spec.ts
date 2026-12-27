@@ -114,6 +114,13 @@ test.describe('AI explanation', () => {
     page,
   }) => {
     const external = offOrigin(page);
+    await page.addInitScript(() => {
+      const w = window as unknown as { __csp: string[] };
+      w.__csp = [];
+      document.addEventListener('securitypolicyviolation', (event) => {
+        w.__csp.push(`${event.violatedDirective} ${event.blockedURI}`);
+      });
+    });
     await page.route(LOCAL_ENDPOINT, (route) => stubModel(route, 'ollama'));
     const dialog = await openDrawer(page, 'M0030');
 
@@ -139,6 +146,8 @@ test.describe('AI explanation', () => {
     }
     const hosts = new Set(external.map((r) => new URL(r.url()).origin));
     expect([...hosts]).toEqual(['http://localhost:11434']);
+    // Loading the model code must not trip the CSP either (P1-27).
+    expect(await page.evaluate(() => (window as unknown as { __csp: string[] }).__csp)).toEqual([]);
   });
 
   test('a remote provider needs its own agreement that names the host', async ({ page }) => {

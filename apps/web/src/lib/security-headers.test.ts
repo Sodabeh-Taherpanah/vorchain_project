@@ -37,6 +37,14 @@ describe('content security policy', () => {
     },
   );
 
+  it('sends HSTS on every route without binding subdomains', () => {
+    const [all] = securityHeaders();
+    expect(all?.headers).toContainEqual({
+      key: 'Strict-Transport-Security',
+      value: 'max-age=31536000',
+    });
+  });
+
   it('puts the demo rule after the catch-all so it wins', () => {
     const rules = securityHeaders();
     expect(rules.map((rule) => rule.source)).toEqual(['/:path*', '/:locale(de|en)/demo']);

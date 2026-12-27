@@ -8,7 +8,7 @@ import { Callout } from '@vorchain/ui/components/callout';
 
 import { Link } from '@/i18n/navigation.ts';
 import { track } from '@/lib/analytics.ts';
-import { LIMITS, MESSAGE_MIN, type FieldName } from '@/lib/contact/schema.ts';
+import { LIMITS, MESSAGE_MIN, type FieldName } from '@/lib/contact/fields.ts';
 import type { ContactState } from '@/lib/contact/submit.ts';
 
 type Action = (previous: ContactState, form: FormData) => Promise<ContactState>;

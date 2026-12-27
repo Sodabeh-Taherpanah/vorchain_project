@@ -72,6 +72,10 @@ export async function explainWithAi(
   language: 'de' | 'en',
   signal?: AbortSignal,
 ): Promise<AiResult> {
+  // Before the package builds its schemas: zod otherwise probes `new Function`, which the CSP
+  // blocks and reports as a violation. The policy already forces this mode, so nothing changes.
+  const { z } = await import('zod');
+  z.config({ jitless: true });
   const llm = await import('@vorchain/llm');
   // No redirects (a 307 would replay the body elsewhere), no cookies, no referrer.
   const fetchFn = (input: string, init: RequestInit) =>

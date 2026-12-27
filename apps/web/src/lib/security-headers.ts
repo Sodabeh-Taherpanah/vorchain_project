@@ -7,8 +7,11 @@
  * no `eval`, no foreign script hosts, no plugins, no framing, no form posts elsewhere.
  */
 
-/** Loopback hosts the "local model" mode may call (ADR-0018); matches the gateway's check. */
-const LOOPBACK = ['http://localhost:*', 'http://127.0.0.1:*', 'http://[::1]:*'];
+/**
+ * Loopback hosts the "local model" mode may call (ADR-0018). No `[::1]`: CSP source syntax has no
+ * IPv6 literals, so browsers reject the entry and log an error.
+ */
+const LOOPBACK = ['http://localhost:*', 'http://127.0.0.1:*'];
 
 const BASE: Readonly<Record<string, readonly string[]>> = {
   'default-src': ["'self'"],
@@ -34,7 +37,7 @@ function serialize(directives: Readonly<Record<string, readonly string[]>>): str
 /** CSP for every page except the demo: the page can only talk to its own origin. */
 // No `upgrade-insecure-requests`: WebKit applies it to `http://localhost` too, so the page's own
 // chunks and Web Worker were fetched over https and failed (CI run 46263822520). Hosting serves
-// https and HSTS is set by the proxy (ADR-0006), so the directive added nothing.
+// https and the HSTS header below keeps browsers on it, so the directive added nothing.
 export const CSP_DEFAULT = serialize(BASE);
 
 /**
@@ -49,12 +52,15 @@ export const CSP_DEMO = serialize({
 });
 
 const COMMON: readonly { key: string; value: string }[] = [
+  // Browsers honour this over https only, so local http runs are unaffected. No
+  // `includeSubDomains` or `preload`: both bind hosts this app does not serve and are slow to undo.
+  { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Frame-Options', value: 'DENY' },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
   },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
 ];

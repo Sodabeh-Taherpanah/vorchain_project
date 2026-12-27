@@ -76,6 +76,9 @@ Lighthouse CI, mobile profile (simulated slow 4G), production build, median of 3
 | `/de` | 99 | 100 | 96 | 100 | 0.77 s | 0.000 |
 | `/en` | 100 | 100 | 96 | 100 | 0.76 s | 0.000 |
 
+`/de/demo` joined the gate with P1-27 (local run 2026-12-27, median of 3): Performance 100,
+Accessibility 100, Best practices 96, SEO 100, LCP 0.91 s, CLS 0.
+
 First-load JavaScript of `/` (every script the prerendered HTML loads, gzip level 9, `noModule`
 polyfills excluded): **180.8 KB** for both locales. The AGENTS.md target is **120 KB**. See
 "Known gap" below.

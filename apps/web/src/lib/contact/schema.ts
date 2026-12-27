@@ -1,14 +1,12 @@
 import { z } from 'zod';
 
+import { FIELD_NAMES, LIMITS, MESSAGE_MIN, type FieldName } from './fields.ts';
+
+export { FIELD_NAMES, LIMITS, MESSAGE_MIN, type FieldName };
+
 /** Error codes double as i18n keys under `contact.errors` (AGENTS.md §5: errors are i18n keys). */
 export type FieldErrorCode =
   'required' | 'tooLong' | 'tooShort' | 'invalidEmail' | 'consentRequired';
-
-export const FIELD_NAMES = ['name', 'company', 'role', 'email', 'message', 'consent'] as const;
-export type FieldName = (typeof FIELD_NAMES)[number];
-
-export const LIMITS = { name: 100, company: 120, role: 100, email: 254, message: 4000 } as const;
-export const MESSAGE_MIN = 10;
 
 const text = (max: number) => z.string().trim().min(1, 'required').max(max, 'tooLong');
 
