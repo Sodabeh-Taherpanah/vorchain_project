@@ -71,6 +71,33 @@ test('the demo runs under the CSP without a single violation', async ({ page }) 
   expect(await violations()).toEqual([]);
 });
 
+/**
+ * The demo's Web Worker has its own policy and raises its own violations; the document listener
+ * above never sees them. The listener is prepended to the worker's script (headers unchanged),
+ * because zod's `eval` probe runs while the script loads.
+ */
+test('the demo worker runs under the CSP without a single violation', async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium', 'routing a worker script: Chromium only');
+  await page.context().route('**/*turbopack-worker*', async (route) => {
+    const response = await route.fetch();
+    const listener =
+      'self.__csp=[];self.addEventListener("securitypolicyviolation",' +
+      '(e)=>self.__csp.push(e.violatedDirective+" "+e.blockedURI));\n';
+    await route.fulfill({ response, body: listener + (await response.text()) });
+  });
+  const workerStarted = page.waitForEvent('worker');
+  await page.goto('/de/demo');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('button', { name: de.demo.dataSource.loadSample }).click();
+  await expect(page.getByRole('table').first()).toBeVisible();
+  const worker = await workerStarted;
+  // `undefined` (the listener never got in) fails here too, so this cannot pass by accident.
+  expect(await worker.evaluate(() => (self as unknown as { __csp?: string[] }).__csp)).toEqual([]);
+});
+
 test('every page runs under the CSP without a single violation', async ({ page }) => {
   const violations = await trackViolations(page);
   for (const path of PAGES) {
